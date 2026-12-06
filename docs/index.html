@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeting Copilot — 실시간 통번역·답변 코파일럿 · 문서 6종과 영문 논문</title>
+<meta name="description" content="화상회의 중 상대 말을 실시간 전사·번역하고 질문이 감지되면 답변을 준비하는 Windows 오버레이 앱. VRAM-Adaptive Local/Cloud Inference — 기획·설계·개발 기록·요구사항·실제 화면·논문 6종 공개.">
+<meta name="author" content="송창기">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meeting Copilot — 실시간 통번역·답변 코파일럿">
+<meta property="og:description" content="GPU를 회의 앱과 나눠 쓰는 현실에서 설계한 회의 코파일럿. 로컬 whisper + Ollama, API 키 0개, 비용 0원.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23a78bfa'/%3E%3Cpath d='M20 26h24M20 34h16' stroke='%23120c22' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+:root{
+  --bg:#0a0b0e; --bg2:#0e1015; --fg:#eef1f6; --fg2:#cbd4e0; --muted:#9aa6b8;
+  --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.22);
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --accent:#e3b672; --accent2:#8fd3c7; --accent-ink:#14110b;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  --serif:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Songti SC",Georgia,serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,"JetBrains Mono","Cascadia Mono",monospace;
+  --r:18px; --t:.26s;
+}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;
+  line-height:1.75;letter-spacing:-.004em;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(52vw 46vh at 8% -6%,rgba(227,182,114,.20),transparent 62%),
+    radial-gradient(44vw 40vh at 92% 0%,rgba(143,211,199,.12),transparent 60%),
+    linear-gradient(180deg,#0a0b0e 0%,#0c0e13 55%,#0a0b0e 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:76px 76px;
+  mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 78%)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,3.7vw,48px);line-height:1.18}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2}
+h3{font-size:20px;line-height:1.35;font-family:var(--sans);font-weight:700}
+p{margin:0 0 14px;font-size:17px;color:var(--fg2)}
+li{font-size:17px;color:var(--fg2)}
+strong,b{color:#fff;font-weight:700}
+a{color:inherit;text-decoration:none}
+code,.mono{font-family:var(--mono);font-size:.92em;color:#f3e7cf;background:rgba(227,182,114,.10);
+  border:1px solid rgba(227,182,114,.20);border-radius:7px;padding:1px 6px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;background:#07080b;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+pre code{background:none;border:0;padding:0;color:#dfe7f2;font-size:14px;line-height:1.7;white-space:pre}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:14px;top:-90px;z-index:99;display:inline-flex;align-items:center;min-height:44px;min-width:44px;
+  padding:0 18px;border-radius:11px;background:var(--accent2);color:#08110f;font-weight:700;font-size:14px}
+.skip:focus{top:10px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+main section{scroll-margin-top:92px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,11,14,.82);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px) saturate(130%)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:15px}
+.brand .mk{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);
+  font-size:12px;font-weight:800;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;
+  border-radius:11px;font-size:14px;color:var(--muted);border:1px solid transparent;transition:color var(--t) ease,background-color var(--t) ease,border-color var(--t) ease}
+.nav a:hover{color:#fff;background:var(--card);border-color:var(--line)}
+
+/* hero */
+.hero{padding:72px 0 40px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(227,182,114,.34);background:rgba(227,182,114,.09);color:#f0d9b3;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;margin-bottom:22px}
+.hero h1{margin:0 0 20px;max-width:none}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;line-height:1.7;color:var(--fg2);max-width:64ch;margin:0 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;min-width:44px;
+  padding:0 22px;border-radius:13px;font-size:15.5px;font-weight:700;border:1px solid var(--line2);
+  background:var(--card2);color:#fff;transition:transform var(--t) ease,background-color var(--t) ease,border-color var(--t) ease,box-shadow var(--t) ease}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 14px 34px -18px rgba(227,182,114,.8)}
+.btn.pri{background:linear-gradient(135deg,var(--accent),#f0cf9a);color:var(--accent-ink);border-color:transparent}
+.btn.pri:hover{box-shadow:0 18px 40px -18px rgba(227,182,114,.95)}
+
+/* kpi */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:34px 0 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
+  transition:background-color var(--t) ease,border-color var(--t) ease}
+.kpi div:hover{background:var(--card2);border-color:var(--line2)}
+.kpi b{display:block;font-family:var(--mono);font-size:27px;line-height:1.15;color:#fff;letter-spacing:-.02em}
+.kpi span{display:block;margin-top:6px;font-size:13px;color:var(--muted);letter-spacing:.01em}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 26px;flex-wrap:wrap}
+.sec-no{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.14em}
+.sec-head h2{flex:1 1 auto;min-width:220px}
+.sec-head p{margin:0;color:var(--muted);font-size:14px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  transition:background-color var(--t) ease,border-color var(--t) ease,transform var(--t) ease}
+.card:hover{background:var(--card2);border-color:var(--line2);transform:translateY(-3px)}
+.card h3{margin:0 0 8px}
+.card p{margin:0;font-size:15.5px;color:var(--muted)}
+.card .tag{display:inline-block;margin-bottom:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
+  color:#f0d9b3;background:rgba(227,182,114,.10);border:1px solid rgba(227,182,114,.24);border-radius:999px;padding:4px 10px}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-weight:600;background:rgba(255,255,255,.03);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);color:#fff;white-space:nowrap}
+td .ok{color:#8ee3c0;font-family:var(--mono)}
+td .no{color:#f0a08a;font-family:var(--mono)}
+
+/* layers (interactive) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;
+  border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--fg2);font-size:14px;cursor:pointer;
+  transition:color var(--t) ease,background-color var(--t) ease,border-color var(--t) ease}
+.chip[aria-pressed="true"]{background:rgba(227,182,114,.16);border-color:rgba(227,182,114,.5);color:#fff}
+.layer-list{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;width:100%;text-align:left;
+  min-height:56px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);
+  color:var(--fg);cursor:pointer;font-family:inherit;
+  transition:background-color var(--t) ease,border-color var(--t) ease}
+.layer:hover{background:var(--card2);border-color:var(--line2)}
+.layer .n{font-family:var(--mono);font-size:15px;color:var(--accent)}
+.layer .t{font-weight:700;font-size:16px}
+.layer .d{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
+.layer[aria-expanded="true"]{border-color:rgba(227,182,114,.55);background:rgba(227,182,114,.08)}
+.panel{margin:4px 0 0;padding:16px 18px;border-left:3px solid var(--accent);background:rgba(255,255,255,.03);
+  border-radius:0 12px 12px 0;font-size:15.5px;color:var(--fg2)}
+.panel[hidden]{display:none}
+
+/* split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* list */
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.clean li{position:relative;padding:0 0 0 22px;color:var(--fg2)}
+ul.clean li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px;
+  background:var(--accent);transform:rotate(45deg)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0}
+.meta div{padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.meta dt{font-size:12px;letter-spacing:.06em;color:var(--muted);font-family:var(--mono)}
+.meta dd{margin:5px 0 0;font-size:15.5px;color:#fff}
+
+.note{border:1px solid rgba(143,211,199,.28);background:rgba(143,211,199,.07);border-radius:14px;padding:16px 18px}
+.note p{margin:0;font-size:15.5px;color:#d8eee9}
+.warn{border:1px solid rgba(240,160,138,.30);background:rgba(240,160,138,.08)}
+.warn p{color:#f6ddd5}
+
+footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;background:rgba(0,0,0,.25)}
+.f-in{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.f-links{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.f-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;
+  font-size:14px;color:var(--fg2);border:1px solid var(--line);transition:color var(--t) ease,border-color var(--t) ease,background-color var(--t) ease}
+.f-links a:hover{color:#fff;border-color:var(--accent)}
+.f-note{font-size:13.5px;color:var(--muted);max-width:52ch;line-height:1.8}
+.f-note b{color:var(--fg2)}
+
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#8ee3c0;display:inline-block;animation:pulse 2.4s ease-in-out infinite}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{padding:44px 0 24px}
+  .wrap{padding:0 18px}
+  .lede{font-size:17.5px}
+  section{padding:42px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+:root{--accent:#b79cfa;--accent2:#7fe6d0;--accent-ink:#0f0a1e}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.sim{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:20px}
+.sim h3{margin:0 0 6px}
+.sim p{font-size:15px;color:var(--muted);margin:0 0 14px}
+.sim-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sim-out{display:grid;gap:8px;margin:0}
+.sim-out div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:14.5px;color:var(--fg2)}
+.sim-out b{font-family:var(--mono);color:#fff;white-space:nowrap}
+.sim-out .pick{border-color:rgba(183,156,250,.55);background:rgba(183,156,250,.12)}
+.doc-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.doc-list li a{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;min-height:64px;padding:15px 16px;
+  border:1px solid var(--line);border-radius:13px;background:var(--card);
+  transition:background-color var(--t) ease,border-color var(--t) ease}
+.doc-list li a:hover{background:var(--card2);border-color:var(--line2)}
+.doc-list .dn{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:2px}
+.doc-list .dt{font-weight:700;color:#fff;font-size:16px}
+.doc-list .dd{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
+.tree{font-family:var(--mono);font-size:13.5px;line-height:2;color:var(--fg2)}
+.tree .dir{color:#fff}
+.tree .cm{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap in">
+    <a class="brand" href="#top"><span class="mk">◐</span> Meeting Copilot</a>
+    <nav class="nav" aria-label="주요 항목">
+      <a href="#idea">무엇인가</a>
+      <a href="#vram">VRAM 라우팅</a>
+      <a href="#measure">실측</a>
+      <a href="#docs">문서 6종</a>
+      <a href="#paper">논문</a>
+      <a href="https://github.com/changgi/meeting-copilot">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>회의 코파일럿 · 문서 6종 + 영문 논문</span>
+    <div class="hero-grid">
+      <div>
+        <h1>상대가 말을 끝내기 전에<br><em>답변</em>이 준비된다</h1>
+        <p class="lede">화상회의 중 상대의 말을 실시간으로 전사·번역하고, 질문이 감지되면 <strong>발화가 끝나기 전부터</strong> 그대로 읽을 답변을 준비하는 Windows 오버레이 앱. 기본 구성은 <strong>API 키 0개 · 비용 0원</strong>의 완전 로컬입니다. 회의 앱과 GPU를 나눠 써야 하는 현실을 정면으로 다룬 설계가 이 프로젝트의 핵심입니다.</p>
+        <div class="ctas">
+          <a class="btn pri" href="#docs">문서 6종 열기</a>
+          <a class="btn" href="#vram">VRAM 라우팅 보기</a>
+          <a class="btn" href="#paper">영문 논문</a>
+        </div>
+      </div>
+      <div class="tw">
+        <table>
+          <caption class="mono" style="padding:12px 16px;color:var(--muted);text-align:left">저장소에서 센 값 (문서 3 · 개발 기록)</caption>
+          <thead><tr><th>항목</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>백엔드 / 프론트</td><td class="num">23,543행 / 6,867행</td></tr>
+            <tr><td>테스트</td><td class="num">689 통과</td></tr>
+            <tr><td>IPC 명령</td><td class="num">66종</td></tr>
+            <tr><td>발화 턴(DB)</td><td class="num">2,426</td></tr>
+            <tr><td>회의 아카이브</td><td class="num">175</td></tr>
+            <tr><td>세션 비용</td><td class="num">$0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="kpi">
+      <div><b>7.7×</b><span>SenseVoice CPU 실시간 대비 (RTF 0.13)</span></div>
+      <div><b>100%</b><span>질문 감지 정밀도 (50턴 진단셋)</span></div>
+      <div><b>+29.3</b><span>문맥 번역 chrF 개선 (5/5 사례)</span></div>
+      <div><b>21ms</b><span>질문 감지 → 첫 답변 토큰 p50</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2>왜 이 앱이 필요한가</h2><p>정확도가 아니라 자원 경쟁</p></div>
+    <div class="cards">
+      <div class="card"><span class="tag">문제</span><h3>GPU는 회의 앱이 먼저 씁니다</h3><p>클라우드 API는 정확하지만 오디오가 밖으로 나가고 비용이 붙습니다. 로컬 모델은 무료·사설이지만, 정작 회의 클라이언트가 같은 GPU를 쓰고 있습니다.</p></div>
+      <div class="card"><span class="tag">설계</span><h3>여유 VRAM에 따라 엔진을 바꿉니다</h3><p>여유가 있으면 large-v3-turbo를 GPU에, 부족하면 base로 CPU 폴백. 전사는 직렬화하고 발화 길이를 상한으로 잘라 OOM을 막습니다.</p></div>
+      <div class="card"><span class="tag">대안</span><h3>아예 CPU로 옮깁니다</h3><p>SenseVoice-Small은 비자기회귀 다국어 인식기로 CPU에서 7.7배 실시간. GPU 경쟁에서 전사를 통째로 빼내고, 발화별 감정 태그까지 얻습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="vram">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2>여유 VRAM이 엔진을 정한다</h2><p>문서에 적힌 판단 순서를 그대로 옮긴 시뮬레이션</p></div>
+    <div class="split">
+      <div class="sim">
+        <h3>상황을 골라 보세요</h3>
+        <p>아래 세 상황은 개발 기록에 실제로 나오는 조건입니다. 버튼을 누르면 파이프라인이 어느 엔진을 고르는지 보여 줍니다.</p>
+        <div class="sim-row" role="group" aria-label="상황 선택">
+          <button class="chip" type="button" data-sc="idle" aria-pressed="true">유휴 · 여유 7,259MiB</button>
+          <button class="chip" type="button" data-sc="call" aria-pressed="false">회의 중 · 여유 부족</button>
+          <button class="chip" type="button" data-sc="cpu" aria-pressed="false">GPU 없이 · CPU 전용</button>
+        </div>
+        <div class="sim-out" id="simOut" aria-live="polite">
+          <div id="o1"><span>전사 (STT)</span><b>whisper large-v3-turbo · GPU</b></div>
+          <div id="o2"><span>폴백</span><b>whisper base · CPU (≈2× 실시간)</b></div>
+          <div id="o3"><span>대안 엔진</span><b>SenseVoice · CPU (≈7.7× 실시간)</b></div>
+          <div id="o4"><span>번역 · 답변</span><b>Ollama qwen2.5:3b · 로컬</b></div>
+          <div id="o5"><span>세션 비용</span><b>$0.00</b></div>
+        </div>
+      </div>
+      <div>
+        <p>이 앱은 시작할 때와 요청이 있을 때 <strong>여유 GPU 메모리</strong>를 조회합니다. 충분하면 큰 모델을 GPU에 올리고 beam search로 디코딩합니다. 부족하면 — 회의 클라이언트가 영상 인코딩을 하는 흔한 순간 — 작은 모델로 CPU 폴백합니다.</p>
+        <p>폴백은 정확도를 내주고 생존을 얻는 거래입니다. 그래서 두 번째 엔진을 붙였습니다. SenseVoice는 CPU에서만 돌아 GPU 경쟁에서 아예 빠지고, 발화마다 감정 태그를 남깁니다.</p>
+        <div class="note"><p><strong>정확도 vs 생존</strong> — 문서에 적힌 실측: large 모델 CPU에서 ≈0.2× 실시간, base 모델 CPU에서 ≈2× 실시간, SenseVoice CPU에서 ≈7.7× 실시간. 임계값 자체는 앱 설정값이라 이 페이지는 값 대신 <strong>판단 순서</strong>를 보여 줍니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="measure">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2>스스로 재고, 미달은 미달로</h2><p>193개 세션 · 계측 7,585행</p></div>
+    <p>이 프로젝트의 결론은 “빠르다”가 아니라 <strong>어디가 느린지 안다</strong>입니다. 모든 파이프라인 이벤트에 제공자(local/cloud) 태그를 붙여 지연·신뢰도·비용을 세션을 넘어 누적합니다. 아래는 누적 실측 그대로입니다.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>단계</th><th>샘플</th><th>p50</th><th>p95</th><th>예산</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td>VAD → 첫 부분 전사</td><td class="num">2,678</td><td class="num">1,548ms</td><td class="num">9,139ms</td><td class="num">500ms</td><td><span class="no">✗ 초과</span></td></tr>
+          <tr><td>VAD → 최종 전사</td><td class="num">2,491</td><td class="num">2,104ms</td><td class="num">10,415ms</td><td class="num">700ms</td><td><span class="no">✗ 초과</span></td></tr>
+          <tr><td>최종 전사 → 번역</td><td class="num">2,475</td><td class="num">3,723ms</td><td class="num">15,958ms</td><td class="num">1,000ms</td><td><span class="no">✗ 초과</span></td></tr>
+          <tr><td>질문 분류 (LLM 경로)</td><td class="num">63</td><td class="num">16ms</td><td class="num">4,463ms</td><td class="num">350ms</td><td><span class="no">✗ 초과</span></td></tr>
+          <tr><td>질문 감지 → 첫 답변 토큰</td><td class="num">132</td><td class="num">21ms</td><td class="num">1,279ms</td><td class="num">1,500ms</td><td><span class="ok">✓ 통과</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split" style="margin-top:20px">
+      <div class="warn note"><p><strong>5개 중 4개가 예산 초과</strong> — 이 표는 잘 나온 값만 고른 것이 아닙니다. 기본 로컬·CPU 폴백 구성에서 중앙값과 꼬리가 모두 예산을 넘고, 그 무거운 꼬리가 바로 §4.1의 적응형 STT와 CPU 오프로드가 다루려는 대상입니다.</p></div>
+      <div class="note"><p><strong>질문 감지는 다릅니다</strong> — 50턴 진단셋에서 정밀도 100%, 재현율 96.6%, F1 98.2%. <code>왜냐하면</code>·<code>몇몇</code>·“Have a look” 같은 함정을 하나도 걸러내지 못한 적이 없고, 놓친 1건은 표지가 전혀 없는 평서형입니다.</p></div>
+    </div>
+    <div class="cards" style="margin-top:20px">
+      <div class="card"><span class="tag">용어집</span><h3>전사 오류를 스스로 줄임</h3><p>회의 자료에서 용어를 뽑아 hotwords로 주입. 어려운 한국어 클립 CER 11.2% → 7.8%, 두 번째 세션은 자료 없이도 6.9%.</p></div>
+      <div class="card"><span class="tag">번역</span><h3>문맥을 붙이면 달라짐</h3><p>앞 대화를 함께 넣어 대명사·생략을 풀게 함. 참조 문장 5건 전부 개선, 평균 chrF 44.9 → 74.2.</p></div>
+      <div class="card"><span class="tag">정직</span><h3>요약이 지어내는 것</h3><p>보관된 요약 59건 중 10건(17.0%)이 근거 없는 고유명사·날짜를 담고 있었습니다. 줄 단위 필터 적용 후 0%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">04</span><h2>문서 6종</h2><p>원문을 자르지 않고 그대로</p></div>
+    <p>기획서·설계서·요구사항은 발췌가 아니라 전문을 싣습니다. 모든 숫자는 저장소의 실제 파일에서 집계했고 출처 경로를 함께 적었습니다.</p>
+    <ul class="doc-list">
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/01-plan.md"><span class="dn">01</span><span><span class="dt">기획</span><span class="dd">시작할 때 쓴 기획 프롬프트 원문 전체(121행)와, 그 결정들이 지금 어떻게 됐는지의 대조</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/02-design.md"><span class="dn">02</span><span><span class="dt">설계서</span><span class="dd">설계서 원문 전체(485행). 조항 15개를 현재 코드와 대조해 일치·확장·변경·위반으로 표시</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/03-devlog.md"><span class="dn">03</span><span><span class="dt">개발 기록</span><span class="dd">구현 연대기와 실측. 로그 트레이스·전사 대조·DB 2,426턴 분석·평가 4종 — 가장 두꺼운 문서</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/04-requirements.md"><span class="dn">04</span><span><span class="dt">요구사항</span><span class="dd">설치·검증 체크리스트 원문과, 이 머신에서 실제로 돌린 doctor 점검 16항목</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/05-screens.md"><span class="dn">05</span><span><span class="dt">실제 화면</span><span class="dd">앱 자신의 캡처 기능으로 찍은 10장. 전사 오류·번역 실패가 찍힌 화면도 그대로</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/06-paper.md"><span class="dn">06</span><span><span class="dt">영문 논문</span><span class="dd">누적 데이터로 자동 갱신되는 논문. 표 18개·그림 6점, 스냅샷 20260817-004339</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="paper">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">05</span><h2>논문이 주장하는 것</h2><p>VRAM-Adaptive Local/Cloud Inference</p></div>
+    <div class="split">
+      <div>
+        <p>제목은 <em>“Meeting Copilot: A Real-Time Bilingual Meeting Assistant with VRAM-Adaptive Local/Cloud Inference and an Accumulating Local-vs-Cloud Performance Study”</em>입니다. 기여는 새 모델이 아니라 <strong>자원 경쟁 아래의 시스템 통합</strong>과, 그것을 계속 재는 방법입니다.</p>
+        <ul class="clean">
+          <li>VRAM 적응형 Whisper + CPU 실시간 SenseVoice를 한 경계 뒤에 묶은 다중 엔진 STT</li>
+          <li>STT 프라이밍·검색 사전·히트율 세 용도로 동시에 쓰이는 이중언어 표현 뱅크</li>
+          <li>앞 대화를 주입해 대명사·생략을 해소하는 문맥 조건 번역</li>
+          <li>부분 발화에서 먼저 답을 만들고 확정 시 커밋/재생성하는 투기적 답변 생성</li>
+          <li>모든 이벤트에 제공자를 태그해 세션을 넘어 누적하는 측정 하네스</li>
+        </ul>
+      </div>
+      <div class="tw" style="padding:18px">
+        <div class="tree"><span class="dir">meeting-copilot/</span>
+├── <span class="dir">documents/</span>       <span class="cm"># 01–06 (이 페이지)</span>
+├── <span class="dir">docs/</span>            <span class="cm"># GitHub Pages (이 사이트)</span>
+└── README.md          <span class="cm"># 무엇·왜·수치·한계</span>
+
+문서에 적힌 상태
+· 코드: 별도 비공개 저장소
+· 이 저장소: 문서·논문·실측 기록
+· 재현: 결정적 평가 3종 한 명령</div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px"><p><strong>공개 범위</strong> — 이 저장소에는 앱의 소스 코드가 들어 있지 않습니다. 문서·논문·실측 기록만 공개하며, 화면 캡처는 개인 회의 내용을 포함하지 않도록 앱 내장 캡처로 다시 찍은 것입니다. API 키·토큰·회의 전사는 포함되지 않았습니다.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <div>
+      <p class="f-note"><b>Meeting Copilot</b> — 실시간 통번역·답변 코파일럿 (Windows 오버레이)<br>
+      문서 6종 · 영문 논문 · 실측 7,585행 · 세션 193 · 회의 아카이브 175<br>
+      버전 v1.0.0 · 2026-12-06 공개 · 출처: 2026-08 클로드 세션 아티팩트 원문 · 라이선스: 문서 열람용</p>
+    </div>
+    <nav class="f-links" aria-label="바닥글 링크">
+      <a href="https://github.com/changgi/meeting-copilot">저장소</a>
+      <a href="https://changgi.archives.ai.kr/">포트폴리오</a>
+      <a href="https://meeting-copilot.archives.ai.kr/">이 사이트</a>
+      <a href="#top">맨 위로</a>
+    </nav>
+  </div>
+  <div class="wrap"><p class="f-note" style="margin-top:18px">© 2026 송창기 · 국가기록원 기록관리교육센터. 수치는 문서 3(개발 기록)의 실측값이며, 예산 초과 항목도 그대로 실었습니다.</p></div>
+</footer>
+
+<script>
+(function(){
+  var presets={
+    idle:{o1:'whisper large-v3-turbo · GPU',o2:'whisper base · CPU (≈2× 실시간)',o3:'SenseVoice · CPU (≈7.7× 실시간)',o4:'Ollama qwen2.5:3b · 로컬',o5:'$0.00'},
+    call:{o1:'whisper base · CPU 폴백',o2:'whisper base · CPU (≈2× 실시간)',o3:'SenseVoice · CPU (≈7.7× 실시간)',o4:'Ollama qwen2.5:3b · 로컬',o5:'$0.00'},
+    cpu:{o1:'whisper base · CPU 전용',o2:'whisper base · CPU (≈2× 실시간)',o3:'SenseVoice · CPU (≈7.7× 실시간)',o4:'Ollama qwen2.5:3b · 로컬',o5:'$0.00'}
+  };
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.sim .chip'));
+  function apply(sc){
+    var v=presets[sc]||presets.idle;
+    Object.keys(v).forEach(function(k){
+      var el=document.getElementById(k);
+      if(el){el.querySelector('b').textContent=v[k];}
+    });
+    var o1=document.getElementById('o1');
+    Array.prototype.forEach.call(document.querySelectorAll('.sim-out div'),function(d){d.classList.remove('pick');});
+    if(o1){o1.classList.add('pick');}
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      apply(c.getAttribute('data-sc'));
+    });
+  });
+  apply('idle');
+})();
+</script>
+</body>
+</html>
