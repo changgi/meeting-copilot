@@ -125,19 +125,6 @@ td .no{color:#f0a08a;font-family:var(--mono)}
   border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--fg2);font-size:14px;cursor:pointer;
   transition:color var(--t) ease,background-color var(--t) ease,border-color var(--t) ease}
 .chip[aria-pressed="true"]{background:rgba(227,182,114,.16);border-color:rgba(227,182,114,.5);color:#fff}
-.layer-list{display:grid;gap:10px}
-.layer{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;width:100%;text-align:left;
-  min-height:56px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);
-  color:var(--fg);cursor:pointer;font-family:inherit;
-  transition:background-color var(--t) ease,border-color var(--t) ease}
-.layer:hover{background:var(--card2);border-color:var(--line2)}
-.layer .n{font-family:var(--mono);font-size:15px;color:var(--accent)}
-.layer .t{font-weight:700;font-size:16px}
-.layer .d{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
-.layer[aria-expanded="true"]{border-color:rgba(227,182,114,.55);background:rgba(227,182,114,.08)}
-.panel{margin:4px 0 0;padding:16px 18px;border-left:3px solid var(--accent);background:rgba(255,255,255,.03);
-  border-radius:0 12px 12px 0;font-size:15.5px;color:var(--fg2)}
-.panel[hidden]{display:none}
 
 /* split */
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
@@ -189,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
 .sim p{font-size:15px;color:var(--muted);margin:0 0 14px}
 .sim-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .sim-out{display:grid;gap:8px;margin:0}
-.sim-out div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:11px;
+.sim-out div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:11px 14px;border-radius:11px;
   border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:14.5px;color:var(--fg2)}
 .sim-out b{font-family:var(--mono);color:#fff;white-space:nowrap}
 .sim-out .pick{border-color:rgba(183,156,250,.55);background:rgba(183,156,250,.12)}
@@ -201,23 +188,70 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
 .doc-list .dn{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:2px}
 .doc-list .dt{font-weight:700;color:#fff;font-size:16px}
 .doc-list .dd{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
-.tree{font-family:var(--mono);font-size:13.5px;line-height:2;color:var(--fg2)}
+.tree{font-family:"DejaVu Sans Mono",Consolas,Menlo,"Cascadia Mono",var(--mono);font-size:13.5px;line-height:1.9;color:var(--fg2);white-space:pre-wrap;overflow-wrap:anywhere}
 .tree .dir{color:#fff}
 .tree .cm{color:var(--muted)}
+/* ── 공통 키트 스타일: KO/EN 토글 · 통합 자료 패키지 · 상태 토스트 ───────── */
+.head-lead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lang{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.30)}
+.lang button{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0 11px;
+  border:1px solid transparent;border-radius:9px;background:none;color:var(--muted);font-family:var(--mono);
+  font-size:12.5px;font-weight:700;letter-spacing:.06em;cursor:pointer;font-family:var(--mono);
+  transition:color var(--t) ease,background-color var(--t) ease,border-color var(--t) ease}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed="true"]{color:#fff;background:rgba(227,182,114,.20);border-color:rgba(227,182,114,.48)}
+
+.pkgbar{display:grid;gap:12px;justify-items:start;margin:0 0 18px}
+.pkgbar .btn{max-width:100%;overflow-wrap:anywhere;text-align:left}
+@media (max-width:560px){.pkgbar{justify-items:stretch}.pkgbar .btn{width:100%}}
+.pkg-hint{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:56ch}
+.pkg-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pkg-list li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;padding:12px 14px;
+  border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14.5px;color:var(--fg2)}
+.pkg-list li b{color:#fff;font-weight:700;font-size:14.5px}
+.pkg-list li .sz{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+.pkg-list li .pd{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.6}
+@media (max-width:560px){.pkg-list li{grid-template-columns:1fr}}
+
+/* 모바일 상단 바: 브랜드 + 언어 토글 한 줄, 메뉴는 가로 스크롤 한 줄 */
+@media (max-width:680px){
+  .top .in{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;min-height:0;padding-top:6px;padding-bottom:6px}
+  .head-lead{display:contents}
+  .brand{grid-column:1;grid-row:1}
+  .lang{grid-column:2;grid-row:1}
+  .nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto}
+  main section{scroll-margin-top:118px}
+}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:90;width:calc(100% - 32px);max-width:600px;
+  padding:14px 18px;border-radius:14px;border:1px solid rgba(143,211,199,.55);background:#0c1512;color:#d8eee9;
+  font-size:14.5px;line-height:1.6;box-shadow:0 22px 60px -24px #000;
+  opacity:0;pointer-events:none;transition:opacity .2s ease}
+.toast[data-show="true"]{opacity:1}
+.toast[data-ok="false"]{border-color:rgba(240,160,138,.6);background:#1a110f;color:#f6ddd5}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
 
 <header class="top">
   <div class="wrap in">
-    <a class="brand" href="#top"><span class="mk">◐</span> Meeting Copilot</a>
-    <nav class="nav" aria-label="주요 항목">
-      <a href="#idea">무엇인가</a>
-      <a href="#vram">VRAM 라우팅</a>
-      <a href="#measure">실측</a>
-      <a href="#docs">문서 6종</a>
-      <a href="#paper">논문</a>
+    <div class="head-lead">
+      <a class="brand" href="#top"><span class="mk" aria-hidden="true">◐</span> Meeting Copilot</a>
+      <div class="lang" role="group" aria-label="Language / 언어" data-i18n-aria="langLabel">
+        <button type="button" data-lang-btn="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <nav class="nav" aria-label="주요 항목" data-i18n-aria="navLabel">
+      <a href="#idea" data-i18n="nav.idea">무엇인가</a>
+      <a href="#vram" data-i18n="nav.vram">VRAM 라우팅</a>
+      <a href="#measure" data-i18n="nav.measure">실측</a>
+      <a href="#docs" data-i18n="nav.docs">문서 6종</a>
+      <a href="#paper" data-i18n="nav.paper">논문</a>
+      <a href="#bundle" data-i18n="nav.bundle">자료 패키지</a>
       <a href="https://github.com/changgi/meeting-copilot">GitHub</a>
     </nav>
   </div>
@@ -226,76 +260,77 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
 <main id="main">
 <section class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>회의 코파일럿 · 문서 6종 + 영문 논문</span>
+    <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">회의 코파일럿 · 문서 6종 + 영문 논문</span></span>
     <div class="hero-grid">
       <div>
-        <h1>상대가 말을 끝내기 전에<br><em>답변</em>이 준비된다</h1>
-        <p class="lede">화상회의 중 상대의 말을 실시간으로 전사·번역하고, 질문이 감지되면 <strong>발화가 끝나기 전부터</strong> 그대로 읽을 답변을 준비하는 Windows 오버레이 앱. 기본 구성은 <strong>API 키 0개 · 비용 0원</strong>의 완전 로컬입니다. 회의 앱과 GPU를 나눠 써야 하는 현실을 정면으로 다룬 설계가 이 프로젝트의 핵심입니다.</p>
+        <h1 data-i18n-html="hero.h1">상대가 말을 끝내기 전에<br><em>답변</em>이 준비된다</h1>
+        <p class="lede" data-i18n-html="hero.lede">화상회의 중 상대의 말을 실시간으로 전사·번역하고, 질문이 감지되면 <strong>발화가 끝나기 전부터</strong> 그대로 읽을 답변을 준비하는 Windows 오버레이 앱. 기본 구성은 <strong>API 키 0개 · 비용 0원</strong>의 완전 로컬입니다. 회의 앱과 GPU를 나눠 써야 하는 현실을 정면으로 다룬 설계가 이 프로젝트의 핵심입니다.</p>
         <div class="ctas">
-          <a class="btn pri" href="#docs">문서 6종 열기</a>
-          <a class="btn" href="#vram">VRAM 라우팅 보기</a>
-          <a class="btn" href="#paper">영문 논문</a>
+          <a class="btn pri" href="#docs" data-i18n="hero.c1">문서 6종 열기</a>
+          <a class="btn" href="#vram" data-i18n="hero.c2">VRAM 라우팅 보기</a>
+          <button class="btn" type="button" data-pkg data-i18n="hero.c3">통합 자료 패키지 (.zip)</button>
+          <a class="btn" href="#paper" data-i18n="hero.c4">영문 논문</a>
         </div>
       </div>
       <div class="tw">
         <table>
-          <caption class="mono" style="padding:12px 16px;color:var(--muted);text-align:left">저장소에서 센 값 (문서 3 · 개발 기록)</caption>
-          <thead><tr><th>항목</th><th>값</th></tr></thead>
+          <caption class="mono" style="padding:12px 16px;color:var(--muted);text-align:left" data-i18n="hero.cap">저장소에서 센 값 (문서 3 · 개발 기록)</caption>
+          <thead><tr><th data-i18n="hero.th1">항목</th><th data-i18n="hero.th2">값</th></tr></thead>
           <tbody>
-            <tr><td>백엔드 / 프론트</td><td class="num">23,543행 / 6,867행</td></tr>
-            <tr><td>테스트</td><td class="num">689 통과</td></tr>
-            <tr><td>IPC 명령</td><td class="num">66종</td></tr>
-            <tr><td>발화 턴(DB)</td><td class="num">2,426</td></tr>
-            <tr><td>회의 아카이브</td><td class="num">175</td></tr>
-            <tr><td>세션 비용</td><td class="num">$0.00</td></tr>
+            <tr><td data-i18n="hero.r1n">백엔드 / 프론트</td><td class="num" data-i18n="hero.v1">23,543행 / 6,867행</td></tr>
+            <tr><td data-i18n="hero.r2n">테스트</td><td class="num" data-i18n="hero.v2">689 통과</td></tr>
+            <tr><td data-i18n="hero.r3n">IPC 명령</td><td class="num" data-i18n="hero.v3">66종</td></tr>
+            <tr><td data-i18n="hero.r4n">발화 턴(DB)</td><td class="num">2,426</td></tr>
+            <tr><td data-i18n="hero.r5n">회의 아카이브</td><td class="num">175</td></tr>
+            <tr><td data-i18n="hero.r6n">세션 비용</td><td class="num">$0.00</td></tr>
           </tbody>
         </table>
       </div>
     </div>
     <div class="kpi">
-      <div><b>7.7×</b><span>SenseVoice CPU 실시간 대비 (RTF 0.13)</span></div>
-      <div><b>100%</b><span>질문 감지 정밀도 (50턴 진단셋)</span></div>
-      <div><b>+29.3</b><span>문맥 번역 chrF 개선 (5/5 사례)</span></div>
-      <div><b>21ms</b><span>질문 감지 → 첫 답변 토큰 p50</span></div>
+      <div><b>7.7×</b><span data-i18n="kpi1">SenseVoice CPU 실시간 대비 (RTF 0.13)</span></div>
+      <div><b>100%</b><span data-i18n="kpi2">질문 감지 정밀도 (50턴 진단셋)</span></div>
+      <div><b>+29.3</b><span data-i18n="kpi3">문맥 번역 chrF 개선 (5/5 사례)</span></div>
+      <div><b>21ms</b><span data-i18n="kpi4">질문 감지 → 첫 답변 토큰 p50</span></div>
     </div>
   </div>
 </section>
 
 <section id="idea">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-no">01</span><h2>왜 이 앱이 필요한가</h2><p>정확도가 아니라 자원 경쟁</p></div>
+    <div class="sec-head"><span class="sec-no">01</span><h2 data-i18n="s1.h">왜 이 앱이 필요한가</h2><p data-i18n="s1.sub">정확도가 아니라 자원 경쟁</p></div>
     <div class="cards">
-      <div class="card"><span class="tag">문제</span><h3>GPU는 회의 앱이 먼저 씁니다</h3><p>클라우드 API는 정확하지만 오디오가 밖으로 나가고 비용이 붙습니다. 로컬 모델은 무료·사설이지만, 정작 회의 클라이언트가 같은 GPU를 쓰고 있습니다.</p></div>
-      <div class="card"><span class="tag">설계</span><h3>여유 VRAM에 따라 엔진을 바꿉니다</h3><p>여유가 있으면 large-v3-turbo를 GPU에, 부족하면 base로 CPU 폴백. 전사는 직렬화하고 발화 길이를 상한으로 잘라 OOM을 막습니다.</p></div>
-      <div class="card"><span class="tag">대안</span><h3>아예 CPU로 옮깁니다</h3><p>SenseVoice-Small은 비자기회귀 다국어 인식기로 CPU에서 7.7배 실시간. GPU 경쟁에서 전사를 통째로 빼내고, 발화별 감정 태그까지 얻습니다.</p></div>
+      <div class="card"><span class="tag" data-i18n="s1.c1t">문제</span><h3 data-i18n="s1.c1h">GPU는 회의 앱이 먼저 씁니다</h3><p data-i18n="s1.c1p">클라우드 API는 정확하지만 오디오가 밖으로 나가고 비용이 붙습니다. 로컬 모델은 무료·사설이지만, 정작 회의 클라이언트가 같은 GPU를 쓰고 있습니다.</p></div>
+      <div class="card"><span class="tag" data-i18n="s1.c2t">설계</span><h3 data-i18n="s1.c2h">여유 VRAM에 따라 엔진을 바꿉니다</h3><p data-i18n="s1.c2p">여유가 있으면 large-v3-turbo를 GPU에, 부족하면 base로 CPU 폴백. 전사는 직렬화하고 발화 길이를 상한으로 잘라 OOM을 막습니다.</p></div>
+      <div class="card"><span class="tag" data-i18n="s1.c3t">대안</span><h3 data-i18n="s1.c3h">아예 CPU로 옮깁니다</h3><p data-i18n="s1.c3p">SenseVoice-Small은 비자기회귀 다국어 인식기로 CPU에서 7.7배 실시간. GPU 경쟁에서 전사를 통째로 빼내고, 발화별 감정 태그까지 얻습니다.</p></div>
     </div>
   </div>
 </section>
 
 <section id="vram">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-no">02</span><h2>여유 VRAM이 엔진을 정한다</h2><p>문서에 적힌 판단 순서를 그대로 옮긴 시뮬레이션</p></div>
+    <div class="sec-head"><span class="sec-no">02</span><h2 data-i18n="s2.h">여유 VRAM이 엔진을 정한다</h2><p data-i18n="s2.sub">문서에 적힌 판단 순서를 그대로 옮긴 시뮬레이션</p></div>
     <div class="split">
       <div class="sim">
-        <h3>상황을 골라 보세요</h3>
-        <p>아래 세 상황은 개발 기록에 실제로 나오는 조건입니다. 버튼을 누르면 파이프라인이 어느 엔진을 고르는지 보여 줍니다.</p>
-        <div class="sim-row" role="group" aria-label="상황 선택">
-          <button class="chip" type="button" data-sc="idle" aria-pressed="true">유휴 · 여유 7,259MiB</button>
-          <button class="chip" type="button" data-sc="call" aria-pressed="false">회의 중 · 여유 부족</button>
-          <button class="chip" type="button" data-sc="cpu" aria-pressed="false">GPU 없이 · CPU 전용</button>
+        <h3 data-i18n="sim.h">상황을 골라 보세요</h3>
+        <p data-i18n="sim.p">아래 세 상황은 개발 기록에 실제로 나오는 조건입니다. 버튼을 누르면 파이프라인이 어느 엔진을 고르는지 보여 줍니다.</p>
+        <div class="sim-row" role="group" aria-label="상황 선택" data-i18n-aria="sim.group">
+          <button class="chip" type="button" data-sc="idle" aria-pressed="true" data-i18n="sim.c1">유휴 · 여유 7,259MiB</button>
+          <button class="chip" type="button" data-sc="call" aria-pressed="false" data-i18n="sim.c2">회의 중 · 여유 부족</button>
+          <button class="chip" type="button" data-sc="cpu" aria-pressed="false" data-i18n="sim.c3">GPU 없이 · CPU 전용</button>
         </div>
         <div class="sim-out" id="simOut" aria-live="polite">
-          <div id="o1"><span>전사 (STT)</span><b>whisper large-v3-turbo · GPU</b></div>
-          <div id="o2"><span>폴백</span><b>whisper base · CPU (≈2× 실시간)</b></div>
-          <div id="o3"><span>대안 엔진</span><b>SenseVoice · CPU (≈7.7× 실시간)</b></div>
-          <div id="o4"><span>번역 · 답변</span><b>Ollama qwen2.5:3b · 로컬</b></div>
-          <div id="o5"><span>세션 비용</span><b>$0.00</b></div>
+          <div id="o1"><span data-i18n="sim.l1">전사 (STT)</span><b>whisper large-v3-turbo · GPU</b></div>
+          <div id="o2"><span data-i18n="sim.l2">폴백</span><b>whisper base · CPU (≈2× 실시간)</b></div>
+          <div id="o3"><span data-i18n="sim.l3">대안 엔진</span><b>SenseVoice · CPU (≈7.7× 실시간)</b></div>
+          <div id="o4"><span data-i18n="sim.l4">번역 · 답변</span><b>Ollama qwen2.5:3b · 로컬</b></div>
+          <div id="o5"><span data-i18n="sim.l5">세션 비용</span><b>$0.00</b></div>
         </div>
       </div>
       <div>
-        <p>이 앱은 시작할 때와 요청이 있을 때 <strong>여유 GPU 메모리</strong>를 조회합니다. 충분하면 큰 모델을 GPU에 올리고 beam search로 디코딩합니다. 부족하면 — 회의 클라이언트가 영상 인코딩을 하는 흔한 순간 — 작은 모델로 CPU 폴백합니다.</p>
-        <p>폴백은 정확도를 내주고 생존을 얻는 거래입니다. 그래서 두 번째 엔진을 붙였습니다. SenseVoice는 CPU에서만 돌아 GPU 경쟁에서 아예 빠지고, 발화마다 감정 태그를 남깁니다.</p>
-        <div class="note"><p><strong>정확도 vs 생존</strong> — 문서에 적힌 실측: large 모델 CPU에서 ≈0.2× 실시간, base 모델 CPU에서 ≈2× 실시간, SenseVoice CPU에서 ≈7.7× 실시간. 임계값 자체는 앱 설정값이라 이 페이지는 값 대신 <strong>판단 순서</strong>를 보여 줍니다.</p></div>
+        <p data-i18n-html="s2.p1">이 앱은 시작할 때와 요청이 있을 때 <strong>여유 GPU 메모리</strong>를 조회합니다. 충분하면 큰 모델을 GPU에 올리고 beam search로 디코딩합니다. 부족하면 — 회의 클라이언트가 영상 인코딩을 하는 흔한 순간 — 작은 모델로 CPU 폴백합니다.</p>
+        <p data-i18n="s2.p2">폴백은 정확도를 내주고 생존을 얻는 거래입니다. 그래서 두 번째 엔진을 붙였습니다. SenseVoice는 CPU에서만 돌아 GPU 경쟁에서 아예 빠지고, 발화마다 감정 태그를 남깁니다.</p>
+        <div class="note"><p data-i18n-html="s2.note"><strong>정확도 vs 생존</strong> — 문서에 적힌 실측: large 모델 CPU에서 ≈0.2× 실시간, base 모델 CPU에서 ≈2× 실시간, SenseVoice CPU에서 ≈7.7× 실시간. 임계값 자체는 앱 설정값이라 이 페이지는 값 대신 <strong>판단 순서</strong>를 보여 줍니다.</p></div>
       </div>
     </div>
   </div>
@@ -303,66 +338,66 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
 
 <section id="measure">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-no">03</span><h2>스스로 재고, 미달은 미달로</h2><p>193개 세션 · 계측 7,585행</p></div>
-    <p>이 프로젝트의 결론은 “빠르다”가 아니라 <strong>어디가 느린지 안다</strong>입니다. 모든 파이프라인 이벤트에 제공자(local/cloud) 태그를 붙여 지연·신뢰도·비용을 세션을 넘어 누적합니다. 아래는 누적 실측 그대로입니다.</p>
+    <div class="sec-head"><span class="sec-no">03</span><h2 data-i18n="s3.h">스스로 재고, 미달은 미달로</h2><p data-i18n="s3.sub">193개 세션 · 계측 7,585행</p></div>
+    <p data-i18n-html="s3.lead">이 프로젝트의 결론은 “빠르다”가 아니라 <strong>어디가 느린지 안다</strong>입니다. 모든 파이프라인 이벤트에 제공자(local/cloud) 태그를 붙여 지연·신뢰도·비용을 세션을 넘어 누적합니다. 아래는 누적 실측 그대로입니다.</p>
     <div class="tw">
       <table>
-        <thead><tr><th>단계</th><th>샘플</th><th>p50</th><th>p95</th><th>예산</th><th>판정</th></tr></thead>
+        <thead><tr><th data-i18n="s3.th1">단계</th><th data-i18n="s3.th2">샘플</th><th data-i18n="s3.th3">p50</th><th data-i18n="s3.th4">p95</th><th data-i18n="s3.th5">예산</th><th data-i18n="s3.th6">판정</th></tr></thead>
         <tbody>
-          <tr><td>VAD → 첫 부분 전사</td><td class="num">2,678</td><td class="num">1,548ms</td><td class="num">9,139ms</td><td class="num">500ms</td><td><span class="no">✗ 초과</span></td></tr>
-          <tr><td>VAD → 최종 전사</td><td class="num">2,491</td><td class="num">2,104ms</td><td class="num">10,415ms</td><td class="num">700ms</td><td><span class="no">✗ 초과</span></td></tr>
-          <tr><td>최종 전사 → 번역</td><td class="num">2,475</td><td class="num">3,723ms</td><td class="num">15,958ms</td><td class="num">1,000ms</td><td><span class="no">✗ 초과</span></td></tr>
-          <tr><td>질문 분류 (LLM 경로)</td><td class="num">63</td><td class="num">16ms</td><td class="num">4,463ms</td><td class="num">350ms</td><td><span class="no">✗ 초과</span></td></tr>
-          <tr><td>질문 감지 → 첫 답변 토큰</td><td class="num">132</td><td class="num">21ms</td><td class="num">1,279ms</td><td class="num">1,500ms</td><td><span class="ok">✓ 통과</span></td></tr>
+          <tr><td data-i18n="s3.r1n">VAD → 첫 부분 전사</td><td class="num">2,678</td><td class="num">1,548ms</td><td class="num">9,139ms</td><td class="num">500ms</td><td><span class="no" data-i18n="s3.over">✗ 초과</span></td></tr>
+          <tr><td data-i18n="s3.r2n">VAD → 최종 전사</td><td class="num">2,491</td><td class="num">2,104ms</td><td class="num">10,415ms</td><td class="num">700ms</td><td><span class="no" data-i18n="s3.over">✗ 초과</span></td></tr>
+          <tr><td data-i18n="s3.r3n">최종 전사 → 번역</td><td class="num">2,475</td><td class="num">3,723ms</td><td class="num">15,958ms</td><td class="num">1,000ms</td><td><span class="no" data-i18n="s3.over">✗ 초과</span></td></tr>
+          <tr><td data-i18n="s3.r4n">질문 분류 (LLM 경로)</td><td class="num">63</td><td class="num">16ms</td><td class="num">4,463ms</td><td class="num">350ms</td><td><span class="no" data-i18n="s3.over">✗ 초과</span></td></tr>
+          <tr><td data-i18n="s3.r5n">질문 감지 → 첫 답변 토큰</td><td class="num">132</td><td class="num">21ms</td><td class="num">1,279ms</td><td class="num">1,500ms</td><td><span class="ok" data-i18n="s3.pass">✓ 통과</span></td></tr>
         </tbody>
       </table>
     </div>
     <div class="split" style="margin-top:20px">
-      <div class="warn note"><p><strong>5개 중 4개가 예산 초과</strong> — 이 표는 잘 나온 값만 고른 것이 아닙니다. 기본 로컬·CPU 폴백 구성에서 중앙값과 꼬리가 모두 예산을 넘고, 그 무거운 꼬리가 바로 §4.1의 적응형 STT와 CPU 오프로드가 다루려는 대상입니다.</p></div>
-      <div class="note"><p><strong>질문 감지는 다릅니다</strong> — 50턴 진단셋에서 정밀도 100%, 재현율 96.6%, F1 98.2%. <code>왜냐하면</code>·<code>몇몇</code>·“Have a look” 같은 함정을 하나도 걸러내지 못한 적이 없고, 놓친 1건은 표지가 전혀 없는 평서형입니다.</p></div>
+      <div class="warn note"><p data-i18n-html="s3.n1"><strong>5개 중 4개가 예산 초과</strong> — 이 표는 잘 나온 값만 고른 것이 아닙니다. 기본 로컬·CPU 폴백 구성에서 중앙값과 꼬리가 모두 예산을 넘고, 그 무거운 꼬리가 바로 §4.1의 적응형 STT와 CPU 오프로드가 다루려는 대상입니다.</p></div>
+      <div class="note"><p data-i18n-html="s3.n2"><strong>질문 감지는 다릅니다</strong> — 50턴 진단셋에서 정밀도 100%, 재현율 96.6%, F1 98.2%. <code>왜냐하면</code>·<code>몇몇</code>·“Have a look” 같은 함정을 하나도 걸러내지 못한 적이 없고, 놓친 1건은 표지가 전혀 없는 평서형입니다.</p></div>
     </div>
     <div class="cards" style="margin-top:20px">
-      <div class="card"><span class="tag">용어집</span><h3>전사 오류를 스스로 줄임</h3><p>회의 자료에서 용어를 뽑아 hotwords로 주입. 어려운 한국어 클립 CER 11.2% → 7.8%, 두 번째 세션은 자료 없이도 6.9%.</p></div>
-      <div class="card"><span class="tag">번역</span><h3>문맥을 붙이면 달라짐</h3><p>앞 대화를 함께 넣어 대명사·생략을 풀게 함. 참조 문장 5건 전부 개선, 평균 chrF 44.9 → 74.2.</p></div>
-      <div class="card"><span class="tag">정직</span><h3>요약이 지어내는 것</h3><p>보관된 요약 59건 중 10건(17.0%)이 근거 없는 고유명사·날짜를 담고 있었습니다. 줄 단위 필터 적용 후 0%.</p></div>
+      <div class="card"><span class="tag" data-i18n="s3.c1t">용어집</span><h3 data-i18n="s3.c1h">전사 오류를 스스로 줄임</h3><p data-i18n="s3.c1p">회의 자료에서 용어를 뽑아 hotwords로 주입. 어려운 한국어 클립 CER 11.2% → 7.8%, 두 번째 세션은 자료 없이도 6.9%.</p></div>
+      <div class="card"><span class="tag" data-i18n="s3.c2t">번역</span><h3 data-i18n="s3.c2h">문맥을 붙이면 달라짐</h3><p data-i18n="s3.c2p">앞 대화를 함께 넣어 대명사·생략을 풀게 함. 참조 문장 5건 전부 개선, 평균 chrF 44.9 → 74.2.</p></div>
+      <div class="card"><span class="tag" data-i18n="s3.c3t">정직</span><h3 data-i18n="s3.c3h">요약이 지어내는 것</h3><p data-i18n="s3.c3p">보관된 요약 59건 중 10건(17.0%)이 근거 없는 고유명사·날짜를 담고 있었습니다. 줄 단위 필터 적용 후 0%.</p></div>
     </div>
   </div>
 </section>
 
 <section id="docs">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-no">04</span><h2>문서 6종</h2><p>원문을 자르지 않고 그대로</p></div>
-    <p>기획서·설계서·요구사항은 발췌가 아니라 전문을 싣습니다. 모든 숫자는 저장소의 실제 파일에서 집계했고 출처 경로를 함께 적었습니다.</p>
+    <div class="sec-head"><span class="sec-no">04</span><h2 data-i18n="s4.h">문서 6종</h2><p data-i18n="s4.sub">원문을 자르지 않고 그대로</p></div>
+    <p data-i18n="s4.lead">기획서·설계서·요구사항은 발췌가 아니라 전문을 싣습니다. 모든 숫자는 저장소의 실제 파일에서 집계했고 출처 경로를 함께 적었습니다.</p>
     <ul class="doc-list">
-      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/01-plan.md"><span class="dn">01</span><span><span class="dt">기획</span><span class="dd">시작할 때 쓴 기획 프롬프트 원문 전체(121행)와, 그 결정들이 지금 어떻게 됐는지의 대조</span></span></a></li>
-      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/02-design.md"><span class="dn">02</span><span><span class="dt">설계서</span><span class="dd">설계서 원문 전체(485행). 조항 15개를 현재 코드와 대조해 일치·확장·변경·위반으로 표시</span></span></a></li>
-      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/03-devlog.md"><span class="dn">03</span><span><span class="dt">개발 기록</span><span class="dd">구현 연대기와 실측. 로그 트레이스·전사 대조·DB 2,426턴 분석·평가 4종 — 가장 두꺼운 문서</span></span></a></li>
-      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/04-requirements.md"><span class="dn">04</span><span><span class="dt">요구사항</span><span class="dd">설치·검증 체크리스트 원문과, 이 머신에서 실제로 돌린 doctor 점검 16항목</span></span></a></li>
-      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/05-screens.md"><span class="dn">05</span><span><span class="dt">실제 화면</span><span class="dd">앱 자신의 캡처 기능으로 찍은 10장. 전사 오류·번역 실패가 찍힌 화면도 그대로</span></span></a></li>
-      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/06-paper.md"><span class="dn">06</span><span><span class="dt">영문 논문</span><span class="dd">누적 데이터로 자동 갱신되는 논문. 표 18개·그림 6점, 스냅샷 20260817-004339</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/01-plan.md"><span class="dn">01</span><span><span class="dt" data-i18n="d1.t">기획</span><span class="dd" data-i18n="d1.d">시작할 때 쓴 기획 프롬프트 원문 전체(121행)와, 그 결정들이 지금 어떻게 됐는지의 대조</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/02-design.md"><span class="dn">02</span><span><span class="dt" data-i18n="d2.t">설계서</span><span class="dd" data-i18n="d2.d">설계서 원문 전체(485행). 조항 15개를 현재 코드와 대조해 일치·확장·변경·위반으로 표시</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/03-devlog.md"><span class="dn">03</span><span><span class="dt" data-i18n="d3.t">개발 기록</span><span class="dd" data-i18n="d3.d">구현 연대기와 실측. 로그 트레이스·전사 대조·DB 2,426턴 분석·평가 4종 — 가장 두꺼운 문서</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/04-requirements.md"><span class="dn">04</span><span><span class="dt" data-i18n="d4.t">요구사항</span><span class="dd" data-i18n="d4.d">설치·검증 체크리스트 원문과, 이 머신에서 실제로 돌린 doctor 점검 16항목</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/05-screens.md"><span class="dn">05</span><span><span class="dt" data-i18n="d5.t">실제 화면</span><span class="dd" data-i18n="d5.d">앱 자신의 캡처 기능으로 찍은 10장. 전사 오류·번역 실패가 찍힌 화면도 그대로</span></span></a></li>
+      <li><a href="https://github.com/changgi/meeting-copilot/blob/main/documents/06-paper.md"><span class="dn">06</span><span><span class="dt" data-i18n="d6.t">영문 논문</span><span class="dd" data-i18n="d6.d">누적 데이터로 자동 갱신되는 논문. 표 18개·그림 6점, 스냅샷 20260817-004339</span></span></a></li>
     </ul>
   </div>
 </section>
 
 <section id="paper">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-no">05</span><h2>논문이 주장하는 것</h2><p>VRAM-Adaptive Local/Cloud Inference</p></div>
+    <div class="sec-head"><span class="sec-no">05</span><h2 data-i18n="s5.h">논문이 주장하는 것</h2><p>VRAM-Adaptive Local/Cloud Inference</p></div>
     <div class="split">
       <div>
-        <p>제목은 <em>“Meeting Copilot: A Real-Time Bilingual Meeting Assistant with VRAM-Adaptive Local/Cloud Inference and an Accumulating Local-vs-Cloud Performance Study”</em>입니다. 기여는 새 모델이 아니라 <strong>자원 경쟁 아래의 시스템 통합</strong>과, 그것을 계속 재는 방법입니다.</p>
+        <p data-i18n-html="s5.p">제목은 <em>“Meeting Copilot: A Real-Time Bilingual Meeting Assistant with VRAM-Adaptive Local/Cloud Inference and an Accumulating Local-vs-Cloud Performance Study”</em>입니다. 기여는 새 모델이 아니라 <strong>자원 경쟁 아래의 시스템 통합</strong>과, 그것을 계속 재는 방법입니다.</p>
         <ul class="clean">
-          <li>VRAM 적응형 Whisper + CPU 실시간 SenseVoice를 한 경계 뒤에 묶은 다중 엔진 STT</li>
-          <li>STT 프라이밍·검색 사전·히트율 세 용도로 동시에 쓰이는 이중언어 표현 뱅크</li>
-          <li>앞 대화를 주입해 대명사·생략을 해소하는 문맥 조건 번역</li>
-          <li>부분 발화에서 먼저 답을 만들고 확정 시 커밋/재생성하는 투기적 답변 생성</li>
-          <li>모든 이벤트에 제공자를 태그해 세션을 넘어 누적하는 측정 하네스</li>
+          <li data-i18n="s5.l1">VRAM 적응형 Whisper + CPU 실시간 SenseVoice를 한 경계 뒤에 묶은 다중 엔진 STT</li>
+          <li data-i18n="s5.l2">STT 프라이밍·검색 사전·히트율 세 용도로 동시에 쓰이는 이중언어 표현 뱅크</li>
+          <li data-i18n="s5.l3">앞 대화를 주입해 대명사·생략을 해소하는 문맥 조건 번역</li>
+          <li data-i18n="s5.l4">부분 발화에서 먼저 답을 만들고 확정 시 커밋/재생성하는 투기적 답변 생성</li>
+          <li data-i18n="s5.l5">모든 이벤트에 제공자를 태그해 세션을 넘어 누적하는 측정 하네스</li>
         </ul>
       </div>
       <div class="tw" style="padding:18px">
-        <div class="tree"><span class="dir">meeting-copilot/</span>
-├── <span class="dir">documents/</span>       <span class="cm"># 01–06 (이 페이지)</span>
-├── <span class="dir">docs/</span>            <span class="cm"># GitHub Pages (이 사이트)</span>
-└── README.md          <span class="cm"># 무엇·왜·수치·한계</span>
+        <div class="tree" data-i18n="s5.tree">meeting-copilot/
+├── documents/       # 01–06 (이 페이지)
+├── docs/            # GitHub Pages (이 사이트)
+└── README.md        # 무엇·왜·수치·한계
 
 문서에 적힌 상태
 · 코드: 별도 비공개 저장소
@@ -370,7 +405,32 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
 · 재현: 결정적 평가 3종 한 명령</div>
       </div>
     </div>
-    <div class="note" style="margin-top:18px"><p><strong>공개 범위</strong> — 이 저장소에는 앱의 소스 코드가 들어 있지 않습니다. 문서·논문·실측 기록만 공개하며, 화면 캡처는 개인 회의 내용을 포함하지 않도록 앱 내장 캡처로 다시 찍은 것입니다. API 키·토큰·회의 전사는 포함되지 않았습니다.</p></div>
+    <div class="note" style="margin-top:18px"><p data-i18n-html="s5.note"><strong>공개 범위</strong> — 이 저장소에는 앱의 소스 코드가 들어 있지 않습니다. 문서·논문·실측 기록만 공개하며, 화면 캡처는 개인 회의 내용을 포함하지 않도록 앱 내장 캡처로 다시 찍은 것입니다. API 키·토큰·회의 전사는 포함되지 않았습니다.</p></div>
+  </div>
+</section>
+
+<section id="bundle">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">06</span><h2 data-i18n="pkg.h">문서와 실측을 한 번에</h2><p data-i18n="pkg.sub">파일이 이 브라우저 안에서 만들어지고, 밖으로 나가지 않습니다</p></div>
+    <div class="split">
+      <div>
+        <p data-i18n="pkg.lead">안내문·프로젝트 요약(Word에서 열리는 .doc)·단계별 예산 실측·문서 6종 색인·파이프라인 구성을 ZIP 하나로 묶었습니다. 압축은 하지 않고(store) 담아 어떤 압축 프로그램에서도 열리고, 파일 이름은 UTF-8이라 한글이 깨지지 않습니다.</p>
+        <div class="pkgbar">
+          <button class="btn pri" type="button" data-pkg><span aria-hidden="true">🗜️</span> <span data-i18n="pkg.btn">통합 자료 패키지 내려받기 (.zip)</span></button>
+          <p class="pkg-hint" data-pkg-hint>파일 5종 · ZIP·CRC 자기검사 후 저장 · 외부 전송 0B</p>
+        </div>
+        <div class="note"><p data-i18n="pkg.note">문서 원문 6종은 GitHub에 그대로 있습니다 — 위 04번 구역의 링크가 원문이고, 이 패키지는 그 요약과 색인입니다. 앱 소스 코드는 비공개라 어느 쪽에도 들어 있지 않습니다.</p></div>
+      </div>
+      <div>
+        <ul class="pkg-list">
+          <li><span><b data-i18n="pfn1">00-안내.txt</b><span class="pd" data-i18n="pf1">수록 범위, 읽는 법, 수치의 출처</span></span><span class="sz">TXT</span></li>
+          <li><span><b data-i18n="pfn2">01-프로젝트-요약.doc</b><span class="pd" data-i18n="pf2">문제·설계·실측·한계 — Word·한글에서 열림</span></span><span class="sz">DOC</span></li>
+          <li><span><b data-i18n="pfn3">02-예산-실측.csv</b><span class="pd" data-i18n="pf3">단계별 p50·p95·예산·판정</span></span><span class="sz">CSV</span></li>
+          <li><span><b data-i18n="pfn4">03-문서-6종.csv</b><span class="pd" data-i18n="pf4">문서·행수·역할</span></span><span class="sz">CSV</span></li>
+          <li><span><b data-i18n="pfn5">04-파이프라인-구성.csv</b><span class="pd" data-i18n="pf5">단계·엔진·실행 위치</span></span><span class="sz">CSV</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -378,46 +438,872 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;margin-top:20px;back
 <footer>
   <div class="wrap f-in">
     <div>
-      <p class="f-note"><b>Meeting Copilot</b> — 실시간 통번역·답변 코파일럿 (Windows 오버레이)<br>
+      <p class="f-note" data-i18n-html="foot.note"><b>Meeting Copilot</b> — 실시간 통번역·답변 코파일럿 (Windows 오버레이)<br>
       문서 6종 · 영문 논문 · 실측 7,585행 · 세션 193 · 회의 아카이브 175<br>
       버전 v1.0.0 · 2026-12-06 공개 · 출처: 2026-08 클로드 세션 아티팩트 원문 · 라이선스: 문서 열람용</p>
     </div>
-    <nav class="f-links" aria-label="바닥글 링크">
-      <a href="https://github.com/changgi/meeting-copilot">저장소</a>
-      <a href="https://changgi.archives.ai.kr/">포트폴리오</a>
-      <a href="https://meeting-copilot.archives.ai.kr/">이 사이트</a>
-      <a href="#top">맨 위로</a>
+    <nav class="f-links" aria-label="바닥글 링크" data-i18n-aria="footLabel">
+      <a href="https://github.com/changgi/meeting-copilot" data-i18n="foot.l1">저장소</a>
+      <a href="https://changgi.archives.ai.kr/" data-i18n="foot.l2">포트폴리오</a>
+      <a href="https://meeting-copilot.archives.ai.kr/" data-i18n="foot.l3">이 사이트</a>
+      <a href="#top" data-i18n="foot.l4">맨 위로</a>
     </nav>
   </div>
-  <div class="wrap"><p class="f-note" style="margin-top:18px">© 2026 송창기 · 국가기록원 기록관리교육센터. 수치는 문서 3(개발 기록)의 실측값이며, 예산 초과 항목도 그대로 실었습니다.</p></div>
+  <div class="wrap"><p class="f-note" style="margin-top:18px" data-i18n="foot.copy">© 2026 송창기 · 국가기록원 기록관리교육센터. 수치는 문서 3(개발 기록)의 실측값이며, 예산 초과 항목도 그대로 실었습니다.</p></div>
 </footer>
 
+<div class="toast" id="pkgToast" role="status" aria-live="polite" data-show="false"></div>
+
 <script>
-(function(){
-  var presets={
-    idle:{o1:'whisper large-v3-turbo · GPU',o2:'whisper base · CPU (≈2× 실시간)',o3:'SenseVoice · CPU (≈7.7× 실시간)',o4:'Ollama qwen2.5:3b · 로컬',o5:'$0.00'},
-    call:{o1:'whisper base · CPU 폴백',o2:'whisper base · CPU (≈2× 실시간)',o3:'SenseVoice · CPU (≈7.7× 실시간)',o4:'Ollama qwen2.5:3b · 로컬',o5:'$0.00'},
-    cpu:{o1:'whisper base · CPU 전용',o2:'whisper base · CPU (≈2× 실시간)',o3:'SenseVoice · CPU (≈7.7× 실시간)',o4:'Ollama qwen2.5:3b · 로컬',o5:'$0.00'}
-  };
-  var chips=Array.prototype.slice.call(document.querySelectorAll('.sim .chip'));
-  function apply(sc){
-    var v=presets[sc]||presets.idle;
-    Object.keys(v).forEach(function(k){
-      var el=document.getElementById(k);
-      if(el){el.querySelector('b').textContent=v[k];}
-    });
-    var o1=document.getElementById('o1');
-    Array.prototype.forEach.call(document.querySelectorAll('.sim-out div'),function(d){d.classList.remove('pick');});
-    if(o1){o1.classList.add('pick');}
+window.I18N_DATA = {
+  "ko": {
+    "__title": "Meeting Copilot — 실시간 통번역·답변 코파일럿 · 문서 6종과 영문 논문",
+    "__desc": "화상회의 중 상대 말을 실시간 전사·번역하고 질문이 감지되면 답변을 준비하는 Windows 오버레이 앱. VRAM-Adaptive Local/Cloud Inference — 기획·설계·개발 기록·요구사항·실제 화면·논문 6종 공개.",
+    "__ogTitle": "Meeting Copilot — 실시간 통번역·답변 코파일럿",
+    "__ogDesc": "GPU를 회의 앱과 나눠 쓰는 현실에서 설계한 회의 코파일럿. 로컬 whisper + Ollama, API 키 0개, 비용 0원.",
+    "__pkgHint": "파일 5종 · ZIP·CRC 자기검사 후 저장 · 외부 전송 0B",
+    "__pkgOk": "파일 {n}종 · {size} · ZIP 검증 · CRC 검증 · 외부 전송 0B · {name}",
+    "__pkgErr": "패키지를 만들지 못했습니다",
+    "skip": "본문으로 건너뛰기",
+    "langLabel": "언어 / Language",
+    "navLabel": "주요 항목",
+    "nav.idea": "무엇인가",
+    "nav.vram": "VRAM 라우팅",
+    "nav.measure": "실측",
+    "nav.docs": "문서 6종",
+    "nav.paper": "논문",
+    "nav.bundle": "자료 패키지",
+    "hero.eyebrow": "회의 코파일럿 · 문서 6종 + 영문 논문",
+    "hero.h1": "상대가 말을 끝내기 전에<br><em>답변</em>이 준비된다",
+    "hero.lede": "화상회의 중 상대의 말을 실시간으로 전사·번역하고, 질문이 감지되면 <strong>발화가 끝나기 전부터</strong> 그대로 읽을 답변을 준비하는 Windows 오버레이 앱. 기본 구성은 <strong>API 키 0개 · 비용 0원</strong>의 완전 로컬입니다. 회의 앱과 GPU를 나눠 써야 하는 현실을 정면으로 다룬 설계가 이 프로젝트의 핵심입니다.",
+    "hero.c1": "문서 6종 열기",
+    "hero.c2": "VRAM 라우팅 보기",
+    "hero.c3": "통합 자료 패키지 (.zip)",
+    "hero.c4": "영문 논문",
+    "hero.cap": "저장소에서 센 값 (문서 3 · 개발 기록)",
+    "hero.th1": "항목",
+    "hero.th2": "값",
+    "hero.v1": "23,543행 / 6,867행",
+    "hero.r1n": "백엔드 / 프론트",
+    "hero.r2n": "테스트",
+    "hero.v2": "689 통과",
+    "hero.r3n": "IPC 명령",
+    "hero.v3": "66종",
+    "hero.r4n": "발화 턴(DB)",
+    "hero.r5n": "회의 아카이브",
+    "hero.r6n": "세션 비용",
+    "kpi1": "SenseVoice CPU 실시간 대비 (RTF 0.13)",
+    "kpi2": "질문 감지 정밀도 (50턴 진단셋)",
+    "kpi3": "문맥 번역 chrF 개선 (5/5 사례)",
+    "kpi4": "질문 감지 → 첫 답변 토큰 p50",
+    "s1.h": "왜 이 앱이 필요한가",
+    "s1.sub": "정확도가 아니라 자원 경쟁",
+    "s1.c1t": "문제",
+    "s1.c1h": "GPU는 회의 앱이 먼저 씁니다",
+    "s1.c1p": "클라우드 API는 정확하지만 오디오가 밖으로 나가고 비용이 붙습니다. 로컬 모델은 무료·사설이지만, 정작 회의 클라이언트가 같은 GPU를 쓰고 있습니다.",
+    "s1.c2t": "설계",
+    "s1.c2h": "여유 VRAM에 따라 엔진을 바꿉니다",
+    "s1.c2p": "여유가 있으면 large-v3-turbo를 GPU에, 부족하면 base로 CPU 폴백. 전사는 직렬화하고 발화 길이를 상한으로 잘라 OOM을 막습니다.",
+    "s1.c3t": "대안",
+    "s1.c3h": "아예 CPU로 옮깁니다",
+    "s1.c3p": "SenseVoice-Small은 비자기회귀 다국어 인식기로 CPU에서 7.7배 실시간. GPU 경쟁에서 전사를 통째로 빼내고, 발화별 감정 태그까지 얻습니다.",
+    "s2.h": "여유 VRAM이 엔진을 정한다",
+    "s2.sub": "문서에 적힌 판단 순서를 그대로 옮긴 시뮬레이션",
+    "sim.h": "상황을 골라 보세요",
+    "sim.p": "아래 세 상황은 개발 기록에 실제로 나오는 조건입니다. 버튼을 누르면 파이프라인이 어느 엔진을 고르는지 보여 줍니다.",
+    "sim.group": "상황 선택",
+    "sim.c1": "유휴 · 여유 7,259MiB",
+    "sim.c2": "회의 중 · 여유 부족",
+    "sim.c3": "GPU 없이 · CPU 전용",
+    "sim.l1": "전사 (STT)",
+    "sim.l2": "폴백",
+    "sim.l3": "대안 엔진",
+    "sim.l4": "번역 · 답변",
+    "sim.l5": "세션 비용",
+    "s2.p1": "이 앱은 시작할 때와 요청이 있을 때 <strong>여유 GPU 메모리</strong>를 조회합니다. 충분하면 큰 모델을 GPU에 올리고 beam search로 디코딩합니다. 부족하면 — 회의 클라이언트가 영상 인코딩을 하는 흔한 순간 — 작은 모델로 CPU 폴백합니다.",
+    "s2.p2": "폴백은 정확도를 내주고 생존을 얻는 거래입니다. 그래서 두 번째 엔진을 붙였습니다. SenseVoice는 CPU에서만 돌아 GPU 경쟁에서 아예 빠지고, 발화마다 감정 태그를 남깁니다.",
+    "s2.note": "<strong>정확도 vs 생존</strong> — 문서에 적힌 실측: large 모델 CPU에서 ≈0.2× 실시간, base 모델 CPU에서 ≈2× 실시간, SenseVoice CPU에서 ≈7.7× 실시간. 임계값 자체는 앱 설정값이라 이 페이지는 값 대신 <strong>판단 순서</strong>를 보여 줍니다.",
+    "s3.h": "스스로 재고, 미달은 미달로",
+    "s3.sub": "193개 세션 · 계측 7,585행",
+    "s3.lead": "이 프로젝트의 결론은 “빠르다”가 아니라 <strong>어디가 느린지 안다</strong>입니다. 모든 파이프라인 이벤트에 제공자(local/cloud) 태그를 붙여 지연·신뢰도·비용을 세션을 넘어 누적합니다. 아래는 누적 실측 그대로입니다.",
+    "s3.th1": "단계",
+    "s3.th2": "샘플",
+    "s3.th3": "p50",
+    "s3.th4": "p95",
+    "s3.th5": "예산",
+    "s3.th6": "판정",
+    "s3.r1n": "VAD → 첫 부분 전사",
+    "s3.r2n": "VAD → 최종 전사",
+    "s3.r3n": "최종 전사 → 번역",
+    "s3.r4n": "질문 분류 (LLM 경로)",
+    "s3.r5n": "질문 감지 → 첫 답변 토큰",
+    "s3.over": "✗ 초과",
+    "s3.pass": "✓ 통과",
+    "s3.n1": "<strong>5개 중 4개가 예산 초과</strong> — 이 표는 잘 나온 값만 고른 것이 아닙니다. 기본 로컬·CPU 폴백 구성에서 중앙값과 꼬리가 모두 예산을 넘고, 그 무거운 꼬리가 바로 §4.1의 적응형 STT와 CPU 오프로드가 다루려는 대상입니다.",
+    "s3.n2": "<strong>질문 감지는 다릅니다</strong> — 50턴 진단셋에서 정밀도 100%, 재현율 96.6%, F1 98.2%. <code>왜냐하면</code>·<code>몇몇</code>·“Have a look” 같은 함정을 하나도 걸러내지 못한 적이 없고, 놓친 1건은 표지가 전혀 없는 평서형입니다.",
+    "s3.c1t": "용어집",
+    "s3.c1h": "전사 오류를 스스로 줄임",
+    "s3.c1p": "회의 자료에서 용어를 뽑아 hotwords로 주입. 어려운 한국어 클립 CER 11.2% → 7.8%, 두 번째 세션은 자료 없이도 6.9%.",
+    "s3.c2t": "번역",
+    "s3.c2h": "문맥을 붙이면 달라짐",
+    "s3.c2p": "앞 대화를 함께 넣어 대명사·생략을 풀게 함. 참조 문장 5건 전부 개선, 평균 chrF 44.9 → 74.2.",
+    "s3.c3t": "정직",
+    "s3.c3h": "요약이 지어내는 것",
+    "s3.c3p": "보관된 요약 59건 중 10건(17.0%)이 근거 없는 고유명사·날짜를 담고 있었습니다. 줄 단위 필터 적용 후 0%.",
+    "s4.h": "문서 6종",
+    "s4.sub": "원문을 자르지 않고 그대로",
+    "s4.lead": "기획서·설계서·요구사항은 발췌가 아니라 전문을 싣습니다. 모든 숫자는 저장소의 실제 파일에서 집계했고 출처 경로를 함께 적었습니다.",
+    "d1.t": "기획",
+    "d1.d": "시작할 때 쓴 기획 프롬프트 원문 전체(121행)와, 그 결정들이 지금 어떻게 됐는지의 대조",
+    "d2.t": "설계서",
+    "d2.d": "설계서 원문 전체(485행). 조항 15개를 현재 코드와 대조해 일치·확장·변경·위반으로 표시",
+    "d3.t": "개발 기록",
+    "d3.d": "구현 연대기와 실측. 로그 트레이스·전사 대조·DB 2,426턴 분석·평가 4종 — 가장 두꺼운 문서",
+    "d4.t": "요구사항",
+    "d4.d": "설치·검증 체크리스트 원문과, 이 머신에서 실제로 돌린 doctor 점검 16항목",
+    "d5.t": "실제 화면",
+    "d5.d": "앱 자신의 캡처 기능으로 찍은 10장. 전사 오류·번역 실패가 찍힌 화면도 그대로",
+    "d6.t": "영문 논문",
+    "d6.d": "누적 데이터로 자동 갱신되는 논문. 표 18개·그림 6점, 스냅샷 20260817-004339",
+    "s5.h": "논문이 주장하는 것",
+    "s5.p": "제목은 <em>“Meeting Copilot: A Real-Time Bilingual Meeting Assistant with VRAM-Adaptive Local/Cloud Inference and an Accumulating Local-vs-Cloud Performance Study”</em>입니다. 기여는 새 모델이 아니라 <strong>자원 경쟁 아래의 시스템 통합</strong>과, 그것을 계속 재는 방법입니다.",
+    "s5.l1": "VRAM 적응형 Whisper + CPU 실시간 SenseVoice를 한 경계 뒤에 묶은 다중 엔진 STT",
+    "s5.l2": "STT 프라이밍·검색 사전·히트율 세 용도로 동시에 쓰이는 이중언어 표현 뱅크",
+    "s5.l3": "앞 대화를 주입해 대명사·생략을 해소하는 문맥 조건 번역",
+    "s5.l4": "부분 발화에서 먼저 답을 만들고 확정 시 커밋/재생성하는 투기적 답변 생성",
+    "s5.l5": "모든 이벤트에 제공자를 태그해 세션을 넘어 누적하는 측정 하네스",
+    "s5.tree": "meeting-copilot/\n├── documents/       # 01–06 (이 페이지)\n├── docs/            # GitHub Pages (이 사이트)\n└── README.md        # 무엇·왜·수치·한계\n\n문서에 적힌 상태\n· 코드: 별도 비공개 저장소\n· 이 저장소: 문서·논문·실측 기록\n· 재현: 결정적 평가 3종 한 명령",
+    "s5.note": "<strong>공개 범위</strong> — 이 저장소에는 앱의 소스 코드가 들어 있지 않습니다. 문서·논문·실측 기록만 공개하며, 화면 캡처는 개인 회의 내용을 포함하지 않도록 앱 내장 캡처로 다시 찍은 것입니다. API 키·토큰·회의 전사는 포함되지 않았습니다.",
+    "pkg.h": "문서와 실측을 한 번에",
+    "pkg.sub": "파일이 이 브라우저 안에서 만들어지고, 밖으로 나가지 않습니다",
+    "pkg.lead": "안내문·프로젝트 요약(Word에서 열리는 .doc)·단계별 예산 실측·문서 6종 색인·파이프라인 구성을 ZIP 하나로 묶었습니다. 압축은 하지 않고(store) 담아 어떤 압축 프로그램에서도 열리고, 파일 이름은 UTF-8이라 한글이 깨지지 않습니다.",
+    "pkg.btn": "통합 자료 패키지 내려받기 (.zip)",
+    "pkg.note": "문서 원문 6종은 GitHub에 그대로 있습니다 — 위 04번 구역의 링크가 원문이고, 이 패키지는 그 요약과 색인입니다. 앱 소스 코드는 비공개라 어느 쪽에도 들어 있지 않습니다.",
+    "pfn1": "00-안내.txt",
+    "pfn2": "01-프로젝트-요약.doc",
+    "pfn3": "02-예산-실측.csv",
+    "pfn4": "03-문서-6종.csv",
+    "pfn5": "04-파이프라인-구성.csv",
+    "pf1": "수록 범위, 읽는 법, 수치의 출처",
+    "pf2": "문제·설계·실측·한계 — Word·한글에서 열림",
+    "pf3": "단계별 p50·p95·예산·판정",
+    "pf4": "문서·행수·역할",
+    "pf5": "단계·엔진·실행 위치",
+    "foot.note": "<b>Meeting Copilot</b> — 실시간 통번역·답변 코파일럿 (Windows 오버레이)<br>문서 6종 · 영문 논문 · 실측 7,585행 · 세션 193 · 회의 아카이브 175<br>버전 v1.0.0 · 2026-12-06 공개 · 출처: 2026-08 클로드 세션 아티팩트 원문 · 라이선스: 문서 열람용",
+    "footLabel": "바닥글 링크",
+    "foot.l1": "저장소",
+    "foot.l2": "포트폴리오",
+    "foot.l3": "이 사이트",
+    "foot.l4": "맨 위로",
+    "foot.copy": "© 2026 송창기 · 국가기록원 기록관리교육센터. 수치는 문서 3(개발 기록)의 실측값이며, 예산 초과 항목도 그대로 실었습니다."
+  },
+  "en": {
+    "__title": "Meeting Copilot — a real-time translation and answer copilot, six documents and a paper",
+    "__desc": "A Windows overlay that transcribes and translates the other side of a video call in real time and prepares an answer the moment a question is detected. VRAM-Adaptive Local/Cloud Inference — plan, design, devlog, requirements, real screens and the paper, all six published.",
+    "__ogTitle": "Meeting Copilot — a real-time bilingual meeting assistant",
+    "__ogDesc": "A meeting copilot designed around sharing the GPU with the call app: local whisper + Ollama, zero API keys, zero cost.",
+    "__pkgHint": "5 files · ZIP and CRC checked before saving · 0 bytes sent anywhere",
+    "__pkgOk": "{n} files · {size} · ZIP verified · CRC verified · 0 bytes sent · {name}",
+    "__pkgErr": "The package could not be built",
+    "skip": "Skip to content",
+    "langLabel": "Language / 언어",
+    "navLabel": "Sections",
+    "nav.idea": "What it is",
+    "nav.vram": "VRAM routing",
+    "nav.measure": "Measurements",
+    "nav.docs": "Six documents",
+    "nav.paper": "Paper",
+    "nav.bundle": "Bundle",
+    "hero.eyebrow": "Meeting copilot · six documents + paper",
+    "hero.h1": "The answer is ready<br><em>before they finish</em> the sentence",
+    "hero.lede": "A Windows overlay that transcribes and translates the other side of a video call in real time, and prepares an answer you can read straight out <strong>before the sentence ends</strong>. The default setup is fully local: <strong>zero API keys, zero cost</strong>. What this project is really about is designing for a GPU that the meeting app was already using.",
+    "hero.c1": "Open the six documents",
+    "hero.c2": "See the VRAM routing",
+    "hero.c3": "Integrated package (.zip)",
+    "hero.c4": "The paper",
+    "hero.cap": "Counted from the repository (document 3, devlog)",
+    "hero.th1": "Item",
+    "hero.th2": "Value",
+    "hero.v1": "23,543 / 6,867 lines",
+    "hero.r1n": "Backend / frontend",
+    "hero.r2n": "Tests",
+    "hero.v2": "689 passing",
+    "hero.r3n": "IPC commands",
+    "hero.v3": "66 kinds",
+    "hero.r4n": "Utterance turns (DB)",
+    "hero.r5n": "Meeting archive",
+    "hero.r6n": "Session cost",
+    "kpi1": "SenseVoice, times real-time on CPU (RTF 0.13)",
+    "kpi2": "question-detection precision (50-turn set)",
+    "kpi3": "chrF gain from context-aware translation (5/5 cases)",
+    "kpi4": "question detected → first answer token, p50",
+    "s1.h": "Why this app exists",
+    "s1.sub": "It is about contention for resources, not accuracy",
+    "s1.c1t": "Problem",
+    "s1.c1h": "The meeting app gets the GPU first",
+    "s1.c1p": "Cloud APIs are accurate, but the audio leaves the machine and each minute costs money. Local models are free and private — except that the meeting client is using the same GPU.",
+    "s1.c2t": "Design",
+    "s1.c2h": "The engine changes with free VRAM",
+    "s1.c2p": "With room, large-v3-turbo goes on the GPU; without it, a base model falls back to CPU. Transcription is serialised and utterances are truncated at a cap so the app does not run out of memory.",
+    "s1.c3t": "Alternative",
+    "s1.c3h": "Move transcription off the GPU entirely",
+    "s1.c3p": "SenseVoice-Small is a non-autoregressive multilingual recogniser that runs 7.7× real-time on CPU. It takes transcription out of the GPU fight altogether and yields an emotion tag per utterance.",
+    "s2.h": "Free VRAM decides the engine",
+    "s2.sub": "A simulation of the decision order written in the documents",
+    "sim.h": "Pick a situation",
+    "sim.p": "These three situations come from conditions that actually appear in the devlog. Press one and the panel shows which engine the pipeline chooses.",
+    "sim.group": "Choose a situation",
+    "sim.c1": "Idle · 7,259 MiB free",
+    "sim.c2": "In a call · VRAM short",
+    "sim.c3": "No GPU · CPU only",
+    "sim.l1": "Transcription (STT)",
+    "sim.l2": "Fallback",
+    "sim.l3": "Second engine",
+    "sim.l4": "Translation · answers",
+    "sim.l5": "Session cost",
+    "s2.p1": "The app reads <strong>free GPU memory</strong> at start-up and on request. With enough, it loads the large model onto the GPU and decodes with beam search. With too little — the ordinary moment when the meeting client is encoding video — it falls back to a small model on CPU.",
+    "s2.p2": "Falling back trades accuracy for survival, which is why a second engine was added. SenseVoice runs only on CPU, steps out of the GPU fight entirely, and leaves an emotion tag on every utterance.",
+    "s2.note": "<strong>Accuracy versus survival</strong> — measured as written in the documents: the large model at ≈0.2× real-time on CPU, the base model at ≈2×, SenseVoice at ≈7.7×. The thresholds themselves are app settings, so this page shows the <strong>decision order</strong> rather than the numbers.",
+    "s3.h": "It measures itself, and reports shortfalls as shortfalls",
+    "s3.sub": "193 sessions · 7,585 instrumentation rows",
+    "s3.lead": "The conclusion of this project is not “it is fast” but <strong>knowing where it is slow</strong>. Every pipeline event is tagged with its provider (local or cloud), so latency, confidence and cost accumulate across sessions. Below is the accumulated measurement as it stands.",
+    "s3.th1": "Stage",
+    "s3.th2": "Sample",
+    "s3.th3": "p50",
+    "s3.th4": "p95",
+    "s3.th5": "Budget",
+    "s3.th6": "Verdict",
+    "s3.r1n": "VAD → first partial transcript",
+    "s3.r2n": "VAD → final transcript",
+    "s3.r3n": "Final transcript → translation",
+    "s3.r4n": "Question classification (LLM path)",
+    "s3.r5n": "Question detected → first answer token",
+    "s3.over": "✗ over",
+    "s3.pass": "✓ within",
+    "s3.n1": "<strong>Four of five stages over budget</strong> — this table is not a selection of good results. In the default local, CPU-fallback configuration both the median and the tail exceed budget, and that heavy tail is exactly what the adaptive STT and CPU offload in §4.1 set out to handle.",
+    "s3.n2": "<strong>Question detection is different</strong> — on a 50-turn diagnostic set it scores 100% precision, 96.6% recall and 98.2% F1. It never let through traps such as <code>왜냐하면</code>, <code>몇몇</code> or “Have a look”, and the one miss was a plain statement with no question marker at all.",
+    "s3.c1t": "Glossary",
+    "s3.c1h": "It reduces its own transcription errors",
+    "s3.c1p": "Terms are extracted from the meeting material and injected as hotwords. On a hard Korean clip, CER fell from 11.2% to 7.8% — and to 6.9% in a second session with no material at all.",
+    "s3.c2t": "Translation",
+    "s3.c2h": "Context changes the result",
+    "s3.c2p": "Earlier dialogue is fed in so pronouns and omissions can be resolved. All five reference sentences improved; mean chrF went from 44.9 to 74.2.",
+    "s3.c3t": "Honesty",
+    "s3.c3h": "What summaries invent",
+    "s3.c3p": "Ten of the 59 stored summaries (17.0%) contained proper nouns or dates with no basis in the transcript. After a line-level filter was applied: 0%.",
+    "s4.h": "Six documents",
+    "s4.sub": "The originals, not excerpts",
+    "s4.lead": "The plan, the design document and the requirements are reproduced in full, not excerpted. Every number was counted from the actual files in the repository, and each is given with its source path.",
+    "d1.t": "Plan",
+    "d1.d": "The full planning prompt as written at the start (121 lines), set against how those decisions stand today",
+    "d2.t": "Design",
+    "d2.d": "The design document in full (485 lines). Its 15 clauses are checked against the current code and marked matched, extended, changed or violated",
+    "d3.t": "Devlog",
+    "d3.d": "Chronology of implementation with measurements: log traces, transcript comparisons, a 2,426-turn DB analysis and four evaluations — the thickest document",
+    "d4.t": "Requirements",
+    "d4.d": "The install-and-verify checklist in full, plus the 16 doctor checks actually run on this machine",
+    "d5.t": "Real screens",
+    "d5.d": "Ten screenshots taken with the app's own capture feature — including the frames where transcription failed or translation broke",
+    "d6.t": "Paper",
+    "d6.d": "A paper regenerated from accumulated data: 18 tables, 6 figures, snapshot 20260817-004339",
+    "s5.h": "What the paper claims",
+    "s5.p": "The title is <em>“Meeting Copilot: A Real-Time Bilingual Meeting Assistant with VRAM-Adaptive Local/Cloud Inference and an Accumulating Local-vs-Cloud Performance Study”</em>. The contribution is not a new model but <strong>system integration under resource contention</strong> — and a way of keeping that integration measured.",
+    "s5.l1": "Multi-engine STT that puts VRAM-adaptive Whisper and CPU-realtime SenseVoice behind one boundary",
+    "s5.l2": "A bilingual expression bank serving three purposes at once: STT priming, search dictionary and hit rate",
+    "s5.l3": "Context-conditioned translation that injects prior dialogue to resolve pronouns and omissions",
+    "s5.l4": "Speculative answer generation that drafts from a partial utterance and commits or regenerates on confirmation",
+    "s5.l5": "A measurement harness that tags every event with its provider and accumulates across sessions",
+    "s5.tree": "meeting-copilot/\n├── documents/       # 01–06 (this page)\n├── docs/            # GitHub Pages (this site)\n└── README.md        # what, why, figures, limits\n\nState as written in the documents\n· code: a separate private repository\n· this repository: documents, paper, measurements\n· reproduce: three deterministic evaluations, one command",
+    "s5.note": "<strong>What is public</strong> — this repository does not contain the app's source code. Only documents, the paper and the measurement record are published, and the screenshots were re-taken with the app's own capture so that no private meeting content is included. No API keys, tokens or meeting transcripts are included.",
+    "pkg.h": "The documents and the measurements in one download",
+    "pkg.sub": "The file is assembled inside this browser and never leaves it",
+    "pkg.lead": "A readme, a project summary (.doc that opens in Word), the per-stage budget measurements, an index of the six documents and the pipeline layout, packed into one ZIP. Nothing is compressed (store), so any archiver opens it, and names are written in UTF-8 so Korean filenames survive.",
+    "pkg.btn": "Download the integrated package (.zip)",
+    "pkg.note": "The six documents themselves stay on GitHub — the links in section 04 are the originals, and this package is their summary and index. The app's source code is private and is in neither.",
+    "pfn1": "00-README.txt",
+    "pfn2": "01-project-summary.doc",
+    "pfn3": "02-stage-budgets.csv",
+    "pfn4": "03-six-documents.csv",
+    "pfn5": "04-pipeline-layout.csv",
+    "pf1": "What is included, how to read it, where the figures come from",
+    "pf2": "Problem, design, measurements, limits — opens in Word or Hangul",
+    "pf3": "p50, p95, budget and verdict per stage",
+    "pf4": "Document, line count, role",
+    "pf5": "Stage, engine, where it runs",
+    "foot.note": "<b>Meeting Copilot</b> — a real-time translation and answer copilot (Windows overlay)<br>Six documents · paper · 7,585 measurement rows · 193 sessions · 175 archived meetings<br>v1.0.0 · published 2026-12-06 · source: Claude session artifacts of August 2026 · licence: reading only",
+    "footLabel": "Footer links",
+    "foot.l1": "Repository",
+    "foot.l2": "Portfolio",
+    "foot.l3": "This site",
+    "foot.l4": "Back to top",
+    "foot.copy": "© 2026 Song Chang-gi · Records Management Education Center, National Archives of Korea. Figures are measured values from document 3 (devlog); stages that ran over budget are shown as they are."
   }
-  chips.forEach(function(c){
-    c.addEventListener('click',function(){
-      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
-      c.setAttribute('aria-pressed','true');
+};
+</script>
+<script>
+window.LANG_KEY = 'mc-lang-v1';
+
+window.PKG_FILES = function (lang) {
+  var en = lang === 'en';
+  var N = en
+    ? { readme: '00-README.txt', doc: '01-project-summary.doc', budget: '02-stage-budgets.csv',
+        docs: '03-six-documents.csv', pipe: '04-pipeline-layout.csv',
+        zip: 'MEETING-COPILOT_project-package_20261206.zip' }
+    : { readme: '00-안내.txt', doc: '01-프로젝트-요약.doc', budget: '02-예산-실측.csv',
+        docs: '03-문서-6종.csv', pipe: '04-파이프라인-구성.csv',
+        zip: 'MEETING-COPILOT_자료패키지_20261206.zip' };
+
+  var budget = en ? [
+    ['Stage', 'Sample', 'p50', 'p95', 'Budget', 'Verdict'],
+    ['VAD → first partial transcript', '2678', '1548ms', '9139ms', '500ms', 'over'],
+    ['VAD → final transcript', '2491', '2104ms', '10415ms', '700ms', 'over'],
+    ['Final transcript → translation', '2475', '3723ms', '15958ms', '1000ms', 'over'],
+    ['Question classification (LLM path)', '63', '16ms', '4463ms', '350ms', 'over'],
+    ['Question detected → first answer token', '132', '21ms', '1279ms', '1500ms', 'within']
+  ] : [
+    ['단계', '샘플', 'p50', 'p95', '예산', '판정'],
+    ['VAD → 첫 부분 전사', '2678', '1548ms', '9139ms', '500ms', '초과'],
+    ['VAD → 최종 전사', '2491', '2104ms', '10415ms', '700ms', '초과'],
+    ['최종 전사 → 번역', '2475', '3723ms', '15958ms', '1000ms', '초과'],
+    ['질문 분류 (LLM 경로)', '63', '16ms', '4463ms', '350ms', '초과'],
+    ['질문 감지 → 첫 답변 토큰', '132', '21ms', '1279ms', '1500ms', '통과']
+  ];
+
+  var docs = en ? [
+    ['No.', 'Document', 'Lines', 'Role'],
+    ['01', 'documents/01-plan.md', '121', 'Planning prompt as written, set against how the decisions stand'],
+    ['02', 'documents/02-design.md', '485', 'Design document; 15 clauses checked against current code'],
+    ['03', 'documents/03-devlog.md', '', 'Chronology, log traces, transcript comparisons, DB analysis, four evaluations'],
+    ['04', 'documents/04-requirements.md', '', 'Install and verify checklist; 16 doctor checks actually run'],
+    ['05', 'documents/05-screens.md', '', 'Ten screenshots from the app capture, failures included'],
+    ['06', 'documents/06-paper.md', '', 'Paper regenerated from accumulated data: 18 tables, 6 figures']
+  ] : [
+    ['번호', '문서', '행수', '역할'],
+    ['01', 'documents/01-plan.md', '121', '기획 프롬프트 원문과 결정 대조'],
+    ['02', 'documents/02-design.md', '485', '설계서 / 조항 15개를 코드와 대조'],
+    ['03', 'documents/03-devlog.md', '', '연대기·로그 트레이스·전사 대조·DB 분석·평가 4종'],
+    ['04', 'documents/04-requirements.md', '', '설치·검증 체크리스트 / doctor 점검 16항목'],
+    ['05', 'documents/05-screens.md', '', '앱 캡처 10장 (실패 화면 포함)'],
+    ['06', 'documents/06-paper.md', '', '누적 데이터로 갱신되는 논문: 표 18·그림 6']
+  ];
+
+  var pipe = en ? [
+    ['Stage', 'Engine', 'Runs on', 'Fallback'],
+    ['Transcription', 'whisper large-v3-turbo / base', 'GPU, else CPU', 'base model on CPU'],
+    ['Second engine', 'SenseVoice-Small', 'CPU only', '—'],
+    ['Translation · answers', 'Ollama qwen2.5:3b', 'local', '—'],
+    ['Measurement', 'provider-tagged event log', 'local DB', '—'],
+    ['Cost', '$0.00 per session', '—', '—']
+  ] : [
+    ['단계', '엔진', '실행 위치', '폴백'],
+    ['전사', 'whisper large-v3-turbo / base', 'GPU, 없으면 CPU', 'base 모델 CPU'],
+    ['대안 엔진', 'SenseVoice-Small', 'CPU 전용', '—'],
+    ['번역 · 답변', 'Ollama qwen2.5:3b', '로컬', '—'],
+    ['계측', '제공자 태그 이벤트 로그', '로컬 DB', '—'],
+    ['비용', '세션당 $0.00', '—', '—']
+  ];
+
+  var readme = en ? [
+    'Meeting Copilot — project bundle',
+    'Generated 2026-12-06 · v1.0.0 · Song Chang-gi, Records Management Education Center, National Archives of Korea',
+    '',
+    'WHAT IS IN THIS ZIP (5 files)',
+    '  00-README.txt .................. this file',
+    '  01-project-summary.doc ......... problem, design, measurements, limits (opens in Word / Hangul)',
+    '  02-stage-budgets.csv ........... p50, p95, budget and verdict per pipeline stage',
+    '  03-six-documents.csv ........... the six documents, their size and role',
+    '  04-pipeline-layout.csv ......... stage, engine and where it runs',
+    '',
+    'HOW TO READ',
+    '  · CSVs carry a UTF-8 BOM, so Excel opens Korean text without garbling. Delimiter is a comma, line endings CRLF.',
+    '  · 01-project-summary.doc is HTML saved as .doc — Word and Hangul open it directly.',
+    '  · Nothing here is compressed (store), so any archiver can read it.',
+    '',
+    'WHERE THE FIGURES COME FROM',
+    '  Counts come from the repository files: 23,543 backend lines, 6,867 frontend lines, 689 tests, 66 IPC commands,',
+    '  2,426 utterance turns, 193 sessions and 7,585 instrumentation rows. Latency figures are the accumulated',
+    '  measurement in document 3, printed as measured — four of five stages run over their budget, and that is shown.',
+    '',
+    'WHAT IS NOT IN THIS ZIP',
+    '  The six documents themselves, and the app source code. The documents live on GitHub (section 04 links to the',
+    '  originals); the code is in a separate private repository. This bundle is the summary and index.',
+    '',
+    'PRIVACY',
+    '  This archive was built inside the browser of whoever downloaded it. No byte was sent anywhere; there is no',
+    '  server call, no account and no tracking in the download path. No API keys, tokens or meeting transcripts are',
+    '  included, and the screenshots were captured from inside the app itself to exclude private meeting content.',
+    '',
+    'SOURCE · LICENCE',
+    '  https://meeting-copilot.archives.ai.kr/ · https://github.com/changgi/meeting-copilot',
+    '  Licence: reading only. Quoted source documents remain the authors’ own.'
+  ].join('\r\n') : [
+    'Meeting Copilot — 프로젝트 자료 패키지',
+    '2026-12-06 생성 · v1.0.0 · 송창기 · 국가기록원 기록관리교육센터',
+    '',
+    '이 ZIP에 든 것 (5종)',
+    '  00-안내.txt .................... 이 파일',
+    '  01-프로젝트-요약.doc ........... 문제·설계·실측·한계 (Word·한글에서 열림)',
+    '  02-예산-실측.csv ............... 단계별 p50·p95·예산·판정',
+    '  03-문서-6종.csv ................ 문서 6종의 분량과 역할',
+    '  04-파이프라인-구성.csv ......... 단계·엔진·실행 위치',
+    '',
+    '읽는 법',
+    '  · CSV는 UTF-8 BOM으로 저장해 엑셀에서 한글이 깨지지 않습니다. 구분자는 쉼표, 줄바꿈은 CRLF입니다.',
+    '  · 01-프로젝트-요약.doc은 .doc로 저장한 HTML이라 Word·한글에서 바로 열립니다.',
+    '  · 이 ZIP은 압축하지 않고(store) 담았으므로 어떤 압축 프로그램에서도 열립니다.',
+    '',
+    '수치의 출처',
+    '  집계값은 저장소 파일에서 센 값입니다 — 백엔드 23,543행, 프론트 6,867행, 테스트 689, IPC 66종,',
+    '  발화 턴 2,426, 세션 193, 계측 7,585행. 지연 값은 문서 3에 적힌 누적 실측 그대로이며, 다섯 단계 중',
+    '  네 단계가 예산을 넘는 사실도 그대로 실었습니다.',
+    '',
+    '이 ZIP에 없는 것',
+    '  문서 6종 원문과 앱 소스 코드입니다. 문서는 GitHub에 있고(04번 구역 링크가 원문), 코드는 별도 비공개',
+    '  저장소에 있습니다. 이 묶음은 요약과 색인입니다.',
+    '',
+    '개인정보',
+    '  이 압축 파일은 받는 사람의 브라우저 안에서 만들어졌습니다. 어느 바이트도 밖으로 나가지 않았고, 내려받기',
+    '  경로에는 서버 호출도 계정도 추적도 없습니다. API 키·토큰·회의 전사는 들어 있지 않고, 화면 캡처는 앱',
+    '  내장 캡처로 다시 찍어 개인 회의 내용을 제외했습니다.',
+    '',
+    '출처 · 라이선스',
+    '  https://meeting-copilot.archives.ai.kr/ · https://github.com/changgi/meeting-copilot',
+    '  라이선스: 문서 열람용. 인용된 원문의 권리는 각 저자에게 있습니다.'
+  ].join('\r\n');
+  readme = '\ufeff' + readme;
+
+  var doc = window.PKG_DOC({
+    lang: en ? 'en' : 'ko',
+    title: en ? 'Meeting Copilot — project summary' : 'Meeting Copilot — 프로젝트 요약',
+    meta: en
+      ? ['Song Chang-gi · Records Management Education Center, National Archives of Korea', 'v1.0.0 · 2026-12-06', 'Windows overlay · local-first']
+      : ['송창기 · 국가기록원 기록관리교육센터', 'v1.0.0 · 2026-12-06', 'Windows 오버레이 · 로컬 우선'],
+    sections: en ? [
+      { h: 'The problem', p: [
+        'In a video call the GPU is already taken. Cloud speech APIs are accurate but send audio out and bill per minute; local models are free and private but compete with the meeting client for the same device. Meeting Copilot is built around that contention rather than pretending it away.'
+      ] },
+      { h: 'How it decides', ul: [
+        'Free VRAM is read at start-up and on request: with room, whisper large-v3-turbo runs on the GPU; short of it, a base model falls back to CPU.',
+        'SenseVoice-Small is a second engine that runs only on CPU, at about 7.7× real-time, so transcription can leave the GPU fight entirely.',
+        'Translation and answer generation run on a local Ollama model; the default configuration needs no API key and costs nothing.'
+      ] },
+      { h: 'What was measured', kvHead: ['Stage', 'p50 / p95 / budget'], kv: [
+        ['VAD → first partial transcript', '1,548ms / 9,139ms / 500ms — over'],
+        ['VAD → final transcript', '2,104ms / 10,415ms / 700ms — over'],
+        ['Final transcript → translation', '3,723ms / 15,958ms / 1,000ms — over'],
+        ['Question classification (LLM path)', '16ms / 4,463ms / 350ms — over'],
+        ['Question detected → first answer token', '21ms / 1,279ms / 1,500ms — within']
+      ] },
+      { h: 'Quality results worth keeping', ul: [
+        'Question detection: 100% precision, 96.6% recall, 98.2% F1 on a 50-turn diagnostic set; the single miss was a statement with no question marker.',
+        'Glossary priming: CER on a hard Korean clip 11.2% → 7.8%; 6.9% in a second session without any material.',
+        'Context-conditioned translation: all five reference sentences improved; mean chrF 44.9 → 74.2.',
+        'Summaries: 10 of 59 stored summaries (17.0%) invented proper nouns or dates; 0% after a line-level filter.'
+      ] },
+      { h: 'Limits, stated plainly', p: [
+        'Four of the five measured stages run over their latency budget in the default local configuration. That tail is the subject of the adaptive STT and CPU offload work, not something the page hides. The source code is private; only documents, the paper and the measurement record are published.'
+      ] }
+    ] : [
+      { h: '문제', p: [
+        '화상회의에서 GPU는 이미 회의 앱이 쓰고 있습니다. 클라우드 음성 API는 정확하지만 오디오가 밖으로 나가고 분당 비용이 붙습니다. 로컬 모델은 무료·사설이지만 같은 기기를 두고 회의 클라이언트와 경쟁합니다. Meeting Copilot은 그 경쟁을 외면하지 않고 설계의 중심에 둡니다.'
+      ] },
+      { h: '판단 순서', ul: [
+        '시작할 때와 요청이 있을 때 여유 VRAM을 조회합니다. 충분하면 whisper large-v3-turbo를 GPU에, 부족하면 base 모델로 CPU 폴백합니다.',
+        'SenseVoice-Small은 CPU에서만 도는 두 번째 엔진으로 약 7.7배 실시간 — 전사를 GPU 경쟁에서 통째로 빼낼 수 있습니다.',
+        '번역과 답변 생성은 로컬 Ollama 모델로 돕니다. 기본 구성에서 API 키가 필요 없고 비용은 0원입니다.'
+      ] },
+      { h: '무엇을 쟀나', kvHead: ['단계', 'p50 / p95 / 예산'], kv: [
+        ['VAD → 첫 부분 전사', '1,548ms / 9,139ms / 500ms — 초과'],
+        ['VAD → 최종 전사', '2,104ms / 10,415ms / 700ms — 초과'],
+        ['최종 전사 → 번역', '3,723ms / 15,958ms / 1,000ms — 초과'],
+        ['질문 분류 (LLM 경로)', '16ms / 4,463ms / 350ms — 초과'],
+        ['질문 감지 → 첫 답변 토큰', '21ms / 1,279ms / 1,500ms — 통과']
+      ] },
+      { h: '남겨 둘 품질 결과', ul: [
+        '질문 감지: 50턴 진단셋에서 정밀도 100%, 재현율 96.6%, F1 98.2%. 놓친 1건은 표지가 전혀 없는 평서형이었습니다.',
+        '용어집 주입: 어려운 한국어 클립 CER 11.2% → 7.8%, 자료 없이 돈 두 번째 세션은 6.9%.',
+        '문맥 조건 번역: 참조 문장 5건 전부 개선, 평균 chrF 44.9 → 74.2.',
+        '요약: 보관된 59건 중 10건(17.0%)이 고유명사·날짜를 지어냈고, 줄 단위 필터 후 0%.'
+      ] },
+      { h: '한계, 그대로', p: [
+        '기본 로컬 구성에서 측정한 다섯 단계 중 네 단계가 지연 예산을 넘습니다. 그 꼬리가 바로 적응형 STT와 CPU 오프로드가 다루려는 대상이며, 이 페이지는 그것을 숨기지 않습니다. 소스 코드는 비공개이고 문서·논문·실측 기록만 공개합니다.'
+      ] }
+    ],
+    footer: en
+      ? ['Source: https://meeting-copilot.archives.ai.kr/', 'Repository: https://github.com/changgi/meeting-copilot']
+      : ['출처: https://meeting-copilot.archives.ai.kr/', '저장소: https://github.com/changgi/meeting-copilot']
+  });
+
+  return {
+    name: N.zip,
+    files: [
+      { name: N.readme, text: readme },
+      { name: N.doc, text: doc },
+      { name: N.budget, text: window.PKG_CSV(budget) },
+      { name: N.docs, text: window.PKG_CSV(docs) },
+      { name: N.pipe, text: window.PKG_CSV(pipe) }
+    ]
+  };
+};
+</script>
+<script>
+/* VRAM 라우팅 시뮬레이션 — 현재 언어에 맞춰 값을 다시 그린다 */
+(function(){
+  var PRESETS = {
+    ko: {
+      idle: { o1: 'whisper large-v3-turbo · GPU', o2: 'whisper base · CPU (≈2× 실시간)', o3: 'SenseVoice · CPU (≈7.7× 실시간)', o4: 'Ollama qwen2.5:3b · 로컬', o5: '$0.00' },
+      call: { o1: 'whisper base · CPU 폴백', o2: 'whisper base · CPU (≈2× 실시간)', o3: 'SenseVoice · CPU (≈7.7× 실시간)', o4: 'Ollama qwen2.5:3b · 로컬', o5: '$0.00' },
+      cpu:  { o1: 'whisper base · CPU 전용', o2: 'whisper base · CPU (≈2× 실시간)', o3: 'SenseVoice · CPU (≈7.7× 실시간)', o4: 'Ollama qwen2.5:3b · 로컬', o5: '$0.00' }
+    },
+    en: {
+      idle: { o1: 'whisper large-v3-turbo · GPU', o2: 'whisper base · CPU (≈2× realtime)', o3: 'SenseVoice · CPU (≈7.7× realtime)', o4: 'Ollama qwen2.5:3b · local', o5: '$0.00' },
+      call: { o1: 'whisper base · CPU fallback', o2: 'whisper base · CPU (≈2× realtime)', o3: 'SenseVoice · CPU (≈7.7× realtime)', o4: 'Ollama qwen2.5:3b · local', o5: '$0.00' },
+      cpu:  { o1: 'whisper base · CPU only', o2: 'whisper base · CPU (≈2× realtime)', o3: 'SenseVoice · CPU (≈7.7× realtime)', o4: 'Ollama qwen2.5:3b · local', o5: '$0.00' }
+    }
+  };
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.sim .chip'));
+  var current = 'idle';
+  function lang() {
+    var l = document.documentElement.getAttribute('lang');
+    return l === 'en' ? 'en' : 'ko';
+  }
+  function apply(sc) {
+    current = sc || current;
+    var v = PRESETS[lang()][current] || PRESETS.ko.idle;
+    Object.keys(v).forEach(function (k) {
+      var el = document.getElementById(k);
+      if (el) { var b = el.querySelector('b'); if (b) b.textContent = v[k]; }
+    });
+    var o1 = document.getElementById('o1');
+    Array.prototype.forEach.call(document.querySelectorAll('.sim-out div'), function (d) { d.classList.remove('pick'); });
+    if (o1) o1.classList.add('pick');
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      c.setAttribute('aria-pressed', 'true');
       apply(c.getAttribute('data-sc'));
     });
   });
+  document.addEventListener('langchange', function () { apply(current); });
   apply('idle');
+})();
+</script>
+<script>
+/* ── 공통 키트: KO/EN 전환 · 브라우저 내 무압축 ZIP ─────────────────────────
+   외부 라이브러리 0KB. ZIP은 local header + central directory + EOCD를 직접 씁니다.
+   파일 이름은 UTF-8(일반 플래그 0x0800), 압축 방식 store(0), CRC-32 자기검사 후 저장. */
+(function () {
+  'use strict';
+
+  var D = window.I18N_DATA || { ko: {}, en: {} };
+  var KEY = window.LANG_KEY || 'site-lang-v1';
+  var lang = 'ko';
+
+  function dict(l) { return (D[l] || D.ko || {}); }
+  function t(key, l) {
+    var v = dict(l || lang)[key];
+    if (v === undefined || v === null) v = dict('ko')[key];
+    return v === undefined || v === null ? '' : v;
+  }
+
+  function paramLang() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'ko' || q === 'en') return q;
+    } catch (e) {}
+    return null;
+  }
+  function storedLang() {
+    try {
+      var v = window.localStorage.getItem(KEY);
+      if (v === 'ko' || v === 'en') return v;
+    } catch (e) {}
+    return null;
+  }
+
+  function setAttr(el, attr, val) {
+    if (val === '' || val === undefined || val === null) return;
+    el.setAttribute(attr, val);
+  }
+
+  function apply(l, opts) {
+    lang = (l === 'en') ? 'en' : 'ko';
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('data-lang', lang);
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      var v = t(k);
+      if (v !== '') nodes[i].textContent = v;
+    }
+    var htmlNodes = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmlNodes.length; j++) {
+      var hk = htmlNodes[j].getAttribute('data-i18n-html');
+      var hv = t(hk);
+      if (hv !== '') htmlNodes[j].innerHTML = hv;
+    }
+    var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var a = 0; a < ariaNodes.length; a++) {
+      setAttr(ariaNodes[a], 'aria-label', t(ariaNodes[a].getAttribute('data-i18n-aria')));
+    }
+    var titleNodes = document.querySelectorAll('[data-i18n-title]');
+    for (var ti = 0; ti < titleNodes.length; ti++) {
+      setAttr(titleNodes[ti], 'title', t(titleNodes[ti].getAttribute('data-i18n-title')));
+    }
+
+    var titleKey = t('__title');
+    if (titleKey) document.title = titleKey;
+    var descKey = t('__desc');
+    if (descKey) {
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', descKey);
+    }
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt && t('__ogTitle')) ogt.setAttribute('content', t('__ogTitle'));
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd && t('__ogDesc')) ogd.setAttribute('content', t('__ogDesc'));
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute('content', lang === 'ko' ? 'ko_KR' : 'en_US');
+
+    var btns = document.querySelectorAll('[data-lang-btn]');
+    for (var b = 0; b < btns.length; b++) {
+      var isOn = btns[b].getAttribute('data-lang-btn') === lang;
+      btns[b].setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    }
+
+    try { window.localStorage.setItem(KEY, lang); } catch (e) {}
+    if (opts && opts.push !== false) {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', u.toString());
+      } catch (e) {}
+    }
+    var dlg = document.querySelector('[data-pkg-hint]');
+    if (dlg) dlg.textContent = t('__pkgHint');
+
+    try {
+      document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
+    } catch (e) {}
+  }
+
+  var initial = paramLang() || storedLang() || 'ko';
+  apply(initial, { push: !!paramLang() });
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-lang-btn]') : null;
+    if (!el) return;
+    ev.preventDefault();
+    apply(el.getAttribute('data-lang-btn'));
+  });
+
+  /* ── CRC-32 ───────────────────────────────────────────────────────────── */
+  var CRC_TABLE = (function () {
+    var tab = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      tab[n] = c >>> 0;
+    }
+    return tab;
+  })();
+  function crc32(bytes) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function dosDateTime(d) {
+    var year = d.getFullYear() < 1980 ? 1980 : d.getFullYear();
+    var time = ((d.getHours() & 0x1F) << 11) | ((d.getMinutes() & 0x3F) << 5) | ((d.getSeconds() / 2) & 0x1F);
+    var date = (((year - 1980) & 0x7F) << 9) | (((d.getMonth() + 1) & 0x0F) << 5) | (d.getDate() & 0x1F);
+    return { time: time & 0xFFFF, date: date & 0xFFFF };
+  }
+
+  function u16(v) { return new Uint8Array([v & 0xFF, (v >>> 8) & 0xFF]); }
+  function u32(v) { return new Uint8Array([v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]); }
+  function concat(parts) {
+    var len = 0, i;
+    for (i = 0; i < parts.length; i++) len += parts[i].length;
+    var out = new Uint8Array(len), off = 0;
+    for (i = 0; i < parts.length; i++) { out.set(parts[i], off); off += parts[i].length; }
+    return out;
+  }
+
+  /* files: [{name, text}] (text는 UTF-8로 저장, BOM이 필요하면 호출 측이 넣는다) */
+  function buildZip(files) {
+    var enc = new TextEncoder();
+    var dt = dosDateTime(new Date());
+    var locals = [], centrals = [];
+    var offset = 0;
+
+    for (var i = 0; i < files.length; i++) {
+      var nameBytes = enc.encode(files[i].name);
+      var dataBytes = files[i].text instanceof Uint8Array ? files[i].text : enc.encode(files[i].text);
+      var crc = crc32(dataBytes);
+      var common = concat([
+        u16(0x0800),        // flag: UTF-8 이름
+        u16(0),             // method: store
+        u16(dt.time), u16(dt.date),
+        u32(crc), u32(dataBytes.length), u32(dataBytes.length),
+        u16(nameBytes.length), u16(0)
+      ]);
+      var local = concat([u32(0x04034b50), u16(20), common, nameBytes, dataBytes]);
+      var central = concat([
+        u32(0x02014b50), u16(20), u16(20), common, u16(0), u16(0), u16(0),
+        u32(0), u32(offset), nameBytes
+      ]);
+      locals.push(local);
+      centrals.push(central);
+      offset += local.length;
+    }
+
+    var cd = concat(centrals);
+    var eocd = concat([
+      u32(0x06054b50), u16(0), u16(0),
+      u16(files.length), u16(files.length),
+      u32(cd.length), u32(offset), u16(0)
+    ]);
+    return { bytes: concat(locals.concat([cd, eocd])), count: files.length, cdOffset: offset, cdSize: cd.length };
+  }
+
+  /* 내려받기 전 자기검사: 서명·항목 수·항목별 CRC */
+  function verifyZip(zip, files) {
+    var b = zip.bytes;
+    if (!(b[0] === 0x50 && b[1] === 0x4B && b[2] === 0x03 && b[3] === 0x04)) return 'ZIP 서명 불일치';
+    var eocdPos = b.length - 22;
+    if (!(b[eocdPos] === 0x50 && b[eocdPos + 1] === 0x4B && b[eocdPos + 2] === 0x05 && b[eocdPos + 3] === 0x06)) return 'EOCD 불일치';
+    var count = b[eocdPos + 10] | (b[eocdPos + 11] << 8);
+    if (count !== files.length) return '항목 수 불일치';
+    var p = 0;
+    for (var i = 0; i < files.length; i++) {
+      if (!(b[p] === 0x50 && b[p + 1] === 0x4B && b[p + 2] === 0x03 && b[p + 3] === 0x04)) return '로컬 헤더 불일치';
+      var flags = b[p + 6] | (b[p + 7] << 8);
+      var crc = (b[p + 14] | (b[p + 15] << 8) | (b[p + 16] << 16) | (b[p + 17] << 24)) >>> 0;
+      var size = (b[p + 18] | (b[p + 19] << 8) | (b[p + 20] << 16) | (b[p + 21] << 24)) >>> 0;
+      var nlen = b[p + 26] | (b[p + 27] << 8);
+      var elen = b[p + 28] | (b[p + 29] << 8);
+      if (flags !== 0x0800) return 'UTF-8 플래그 아님';
+      var start = p + 30 + nlen + elen;
+      var body = b.subarray(start, start + size);
+      if (crc32(body) !== crc) return 'CRC 불일치';
+      p = start + size;
+    }
+    return null;
+  }
+
+  function fmtBytes(n) {
+    if (n < 1024) return n + 'B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + 'KB';
+    return (n / (1024 * 1024)).toFixed(2) + 'MB';
+  }
+
+  var toastTimer = null;
+  function toast(msg, ok) {
+    var el = document.getElementById('pkgToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.setAttribute('data-show', 'true');
+    el.setAttribute('data-ok', ok ? 'true' : 'false');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.setAttribute('data-show', 'false'); }, ok ? 9000 : 12000);
+  }
+
+  function download(name, bytes, mime) {
+    var blob = new Blob([bytes], { type: mime || 'application/zip' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+    return blob.size;
+  }
+
+  function makePackage() {
+    if (typeof window.PKG_FILES !== 'function') return;
+    var spec = window.PKG_FILES(lang);
+    var files = spec.files;
+    var zip = buildZip(files);
+    var problem = verifyZip(zip, files);
+    if (problem) {
+      toast(t('__pkgErr') + ' — ' + problem, false);
+      return;
+    }
+    var size = download(spec.name, zip.bytes, 'application/zip');
+    var msg = t('__pkgOk')
+      .replace('{n}', String(files.length))
+      .replace('{size}', fmtBytes(zip.bytes.length))
+      .replace('{name}', spec.name);
+    toast(msg, true);
+    document.documentElement.setAttribute('data-pkg-bytes', String(zip.bytes.length));
+    document.documentElement.setAttribute('data-pkg-files', String(files.length));
+    document.documentElement.setAttribute('data-pkg-size-echo', String(size));
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-pkg]') : null;
+    if (!el) return;
+    ev.preventDefault();
+    try {
+      makePackage();
+    } catch (e) {
+      toast(t('__pkgErr') + ' — ' + (e && e.message ? e.message : 'unknown'), false);
+    }
+  });
+
+  /* ── 문서 도우미: UTF-8 BOM CSV · Word에서 열리는 .doc ──────────────── */
+  function csvCell(v) {
+    var s = v === undefined || v === null ? '' : String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  window.PKG_CSV = function (rows) {
+    var body = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+    return '\ufeff' + body + '\r\n';
+  };
+  function esc(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  window.PKG_DOC = function (spec) {
+    var out = [];
+    out.push('\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="' + (spec.lang || 'ko') + '">');
+    out.push('<head><meta charset="utf-8"><title>' + esc(spec.title) + '</title>');
+    out.push('<style>@page{size:A4;margin:2cm}body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:10.5pt;line-height:1.7;color:#111}h1{font-size:17pt;margin:0 0 6pt}h2{font-size:12pt;margin:16pt 0 6pt;border-bottom:1px solid #ccc;padding-bottom:3pt}p{margin:0 0 6pt}li{margin:0 0 3pt}table{border-collapse:collapse;width:100%;margin:4pt 0 10pt;font-size:9.5pt}th,td{border:1px solid #bbb;padding:4pt 6pt;text-align:left;vertical-align:top}th{background:#f2f2f2}.meta{color:#555;font-size:9pt;margin:0 0 12pt}</style></head><body>');
+    out.push('<h1>' + esc(spec.title) + '</h1>');
+    if (spec.meta) out.push('<p class="meta">' + spec.meta.map(esc).join(' · ') + '</p>');
+    (spec.sections || []).forEach(function (s) {
+      out.push('<h2>' + esc(s.h) + '</h2>');
+      (s.p || []).forEach(function (p) { out.push('<p>' + esc(p) + '</p>'); });
+      if (s.ul) out.push('<ul>' + s.ul.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul>');
+      if (s.kv) {
+        out.push('<table><tr><th>' + esc(s.kvHead ? s.kvHead[0] : '') + '</th><th>' + esc(s.kvHead ? s.kvHead[1] : '') + '</th></tr>' +
+          s.kv.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>');
+      }
+    });
+    if (spec.footer) out.push('<p class="meta">' + spec.footer.map(esc).join(' · ') + '</p>');
+    out.push('</body></html>');
+    return out.join('\n');
+  };
+
+  /* 테스트/검증용 훅 — 페이지 안에서만 쓰입니다. */
+  window.PKG_KIT = {
+    build: function (l) { return buildZip(window.PKG_FILES(l || lang).files); },
+    files: function (l) { return window.PKG_FILES(l || lang); },
+    verify: function (l) {
+      var spec = window.PKG_FILES(l || lang);
+      return verifyZip(buildZip(spec.files), spec.files);
+    },
+    lang: function () { return lang; },
+    apply: apply
+  };
 })();
 </script>
 </body>
